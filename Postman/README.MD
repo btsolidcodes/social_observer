@@ -1,77 +1,77 @@
-# Social Observer - Sistemas Web: SC.SocialObserver - Postman Collections
+# Social Observer - Web Systems: SC.SocialObserver Postman Collections
 
-![](https://upload.wikimedia.org/wikipedia/commons/c/c2/Postman_%28software%29.png)
+![Postman](https://upload.wikimedia.org/wikipedia/commons/c/c2/Postman_%28software%29.png)
 
-**Arquivos de ambiente e coleções de Postman para testes das APIs SC.SocialObserver**
+**Postman environments and collections for testing the SC.SocialObserver APIs.**
 
-> Repositório destinado às coleções e ambientes do Postman usadas para testes das APIs SC.SocialObserver.
-> **Atualizar este arquivo com instruções importantes à equipe de desenvolvimento.**
+> This repository contains the Postman collections and environments used to test the SC.SocialObserver APIs.
+> **Keep this file up to date with the instructions the development team needs.**
 
-# Arquivos
+# Files
 
-* **SC.SocialObserver Analytics Development Environment.json**: ambiente contendo as variáveis relacionadas à API SC.SocialObserver Analytics;
-* **SC.SocialObserver APIFY Development Environment.json**: ambiente contendo as variáveis relacionadas à API do APIFY;
-* **SC.SocialObserver Auth Manager Development Environment.json**: ambiente contendo as variáveis relacionadas à API SC.SocialObserver Auth Manager;
-* **SC.SocialObserver Dashboard Development Environment.json**: ambiente contendo as variáveis relacionadas à API SC.SocialObserver Dashboard;
-* **SC.SocialObserver Scraper Development Environment.json**: ambiente contendo as variáveis relacionadas à API SC.SocialObserver Dashboard;
-* **SC.SocialObserver Full Collection**: coleção contendo todas as requisições do APIFY, SC.SocialObserver Scraper, SC.SocialObserver Analytics, SC.SocialObserver Dashboard e SC.SocialObserver Auth Manager.
+* **SC.SocialObserver Analytics Development Environment.json** contains variables for the SC.SocialObserver Analytics API.
+* **SC.SocialObserver APIFY Development Environment.json** contains variables for the Apify API.
+* **SC.SocialObserver Auth Manager Development Environment.json** contains variables for the SC.SocialObserver Auth Manager API.
+* **SC.SocialObserver Dashboard Development Environment.json** contains variables for the SC.SocialObserver Dashboard API.
+* **SC.SocialObserver Scraper Development Environment.json** contains variables for the SC.SocialObserver Scraper API.
+* **SC.SocialObserver Full Collection.json** contains requests for Apify and the Scraper, Analytics, Dashboard, and Auth Manager APIs.
 
-## Configuração Inicial
-1. Realizar o download do repositório do Postman;
-2. Realizar o download e a instalação do [Postman](https://www.postman.com/downloads/);
-3. 4. Criar um novo _workspace_;
-4. No novo _workspace_, na seção de ambientes (_Environments_), importar os arquivos de ambientes (_Environment_) do repositório Postman;
-5. No novo _workspace_, na seção de coleções (_Collections_), importar o arquivo de coleção (_Collection_) do repositório Postman.
+## Initial setup
+1. Clone or download the Social Observer repository.
+2. Download and install [Postman](https://www.postman.com/downloads/).
+3. Create a new _workspace_.
+4. In the new workspace, open _Environments_ and import the environment files from the `Postman` folder.
+5. Open _Collections_ and import `SC.SocialObserver Full Collection.json` from the same folder.
 
-## Utilização
->1. **APIFY**: a configuração de autenticação já está feita. Para enviar requisições, basta comandar o _Send_ de cada rota;
->2. **Coleções SC.SocialObserver**: a configuração de autenticação está feita nas requisições Account → Login. Basta executar o comando _Send_ e, ao receber o resultado, o _scritp post-request_ realizará a configuração da variável de coleção _AccessToken_. Após isto, basta comandar _Send_ nas outras rotas e a requisição será enviada.
+## Usage
+> 1. **Apify**. Select the Apify environment and set `AccessToken` to your Apify API token. Select _Send_ to run a request.
+> 2. **SC.SocialObserver**. Select the environment for the API you are testing and set `MasterUser` and `MasterPassword`. Run **Account → Login** for that API. On success, the post-response script saves `AccessToken` in the active environment for subsequent requests.
 
-## Uso da collection APIFY
-1. **Actors**: liste todos os atores da conta. Um _post-request script_ configurará a variável _ActorId_;
-2. **Runs**: liste todas as execuções de um Ator. Um _post-request script_ configurará a variável _DatasetId_;
-3. **Storage**: liste todos os items de um Dataset.
+## Using the Apify collection
+1. **Actors** lists all actors for the account. A post-response script sets _ActorId_.
+2. **Runs** lists all runs for the selected actor. A post-response script sets _RunId_ and _DatasetId_.
+3. **Storage** lists all items in a dataset.
 
-## Uso da collection Scraper
+## Using the Scraper collection
 1. **Scraper**:
-	* Liste os Scrapers disponíveis da APIFY → List from APIFY;
-	* Com os Scrapers listados, crie os Scrapers no SC.SocialObserver Scraper → Create;
-	* Liste os Scrapers registrados. No _post-request script_, selecione o índice (index) de qual item deseja configurar nas variáveis do Postman:
+	* Run **List from APIFY** to list the available Apify scrapers.
+	* Run **Create** to create the listed scrapers in SC.SocialObserver Scraper.
+	* List the registered scrapers and set `itemIndex` in the post-response script to choose which scraper to store in the Postman variables.
 		```
 		const httpStatusCode = pm.response.code;
-		const itemIndex =  1;
+		const itemIndex = 1;
 		```
 2. **Scraper Run**:
-	* Liste as Runs disponíveis na APIFY para o Scraper selecionado em 1.3. → List from APIFY;
-	* Com as Runs listadas, crie as Runs no SC.SocialObserver Scraper → Create;
-	* Faça este processo para as Runs do Instagram Profile Scraper e do Instagram Scraper.
+	* Run **List from APIFY** for the scraper selected in the **Scraper** step.
+	* Run **Create** to create the listed runs in SC.SocialObserver Scraper.
+	* Repeat for runs from the Instagram Profile Scraper and Instagram Scraper.
 	
 3. **Instagram Profile Dataset**:
-	* Importe todos os Datasets disponíveis → Import All.
+	* Run **Import All** to import all available datasets.
 
 4. **Instagram Dataset**:
-	* Importe todos os Dadasets disponíveis → Import All.
+	* Run **Import All** to import all available datasets.
 
-## Uso da collection Analytics
+## Using the Analytics collection
 1. **Common Structure**:
-	* Importe todos os Scrapers disponíveis no SC.SocialObserver Scraper → Import Scrapers;
-	* Liste os Scrapers importados. No _post-request script_, selecione o índice (index) de qual item deseja configurar nas variáveis do Postman:
+	* Run **Import Scrapers** to import all scrapers available in SC.SocialObserver Scraper.
+	* List the imported scrapers and set `itemIndex` in the post-response script to choose which scraper to store in the Postman variables.
 		```
 		const httpStatusCode = pm.response.code;
-		const itemIndex =  1;
+		const itemIndex = 1;
 		```
-	* Importe todas as Runs disponíveis no SC.SocialObserver Scraper para o scraper selecionado em 1.3. → Import Runs;
-	* Faça este processo para todos os Scrapers importados em 1.1.
+	* Run **Import Scraper Runs** for the selected scraper.
+	* Repeat for each imported scraper.
 
 2. **Instagram Grouped Data**:
-	* Importe todos os dados de Instagram Profile Data disponíveis no SC.SocialObserver Scraper → Import Profiles' Data;
-	* Importe todos os dados de Instagram Data disponíveis no SC.SocialObserver Scraper → Import Data.
+	* Run **Import Profiles' Data** to import all Instagram profile data available in SC.SocialObserver Scraper.
+	* Run **Import Data** to import all Instagram data available in SC.SocialObserver Scraper.
 
 3. **Instagram Index**:
-	* Processe os dados de Datasets e gere os índices para uma Data de dados importados → Process By Date.
+	* Run **Process By Date** to process the datasets and calculate indexes for the selected date.
 
-## Uso da collection Dashboard
+## Using the Dashboard collection
 1. **Import**:
-	* Importe todos os dados de Instagram já processados do SC.SocialObserver Analytics → Import Instagram Processed Data.
+	* Run **Import Instagram Processed Data** to import processed Instagram data from SC.SocialObserver Analytics.
 2. **Instagram Processed Data**:
-	* Liste todos os dados de Instagram já processados e importados →  List.
+	* Run **List** to list all imported and processed Instagram data.

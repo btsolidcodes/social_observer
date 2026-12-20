@@ -1,37 +1,37 @@
-# Social Observer - Sistema Web: SC.SocialObserver Analytics .NET API
+# Social Observer - Web System: SC.SocialObserver Analytics .NET API
 
-![enter image description here](https://github.com/relatorio-brasil/sc-socialobserver-api-analytics/blob/dev/SC.SocialObserver.Analytics/SC.SocialObserver.Analytics.Service/wwwroot/Image/01.png)
+![Social Observer](https://github.com/relatorio-brasil/sc-socialobserver-api-analytics/blob/dev/SC.SocialObserver.Analytics/SC.SocialObserver.Analytics.Service/wwwroot/Image/01.png)
 
-**Serviço Web (API) de ferramentas de processamento de dados obtidos pelo SC.SocialObserver Scraper .NET API.**
+**Web API for processing data collected by the SC.SocialObserver Scraper .NET API.**
 
-> Repositório destinado aos serviços .NET de Processamento das informações obtidas pelo SC.SocialObserver Scraper, oriundas do sistema APIFY de aquisição de dados por scrapers.
-> **Atualizar este arquivo com instruções importantes à equipe de desenvolvimento.**
+> Analytics processes Apify data imported through SC.SocialObserver Scraper.
+> **Keep this file up to date with the instructions the development team needs.**
 
-# Requisitos técnicos do projeto
+# Technical requirements
 
-* .NET 8.0 LTS;
-* Seguir estilo de código proposto pela Microsoft;
-* Seguir padrões de arquitetura;
-* Manter documentação XML do código.
+* .NET 8.0 LTS.
+* Follow Microsoft's coding style.
+* Follow the project's architectural conventions.
+* Maintain XML documentation for the code.
 
-## Autenticação
-A autenticação de cada aplicação será realizada pela associação das informações: **Token de Acesso, Políticas de Autenticação e Autorização e Chaves de Assinatura**.
-Para autenticar-se na aplicação SC.SocialObserver Analytics com Políticas de Autenticação e Autorização Configuradas, assim como as Chaves de Assinatura, é necessário possuir o Token de Acesso obtido diretamente do sistema **SC.SocialObserver Auth Manager**.
+## Authentication
+The APIs use signed access tokens to authenticate requests and authorization policies to control access.
+Obtain an access token from **SC.SocialObserver Auth Manager** before calling protected SC.SocialObserver Analytics endpoints.
 
-### Obtenção do Token de Autenticação:
-> No presente momento, o sistema de autenticação SC.SocialObserver Auth Manager ainda não está em ambientes de Desenvolvimento, Homologação e/ou Produção. Portanto, deve ser executado localmente para permitir a obtenção do Token de Acesso.
+### Getting an access token
+> For local development, start SC.SocialObserver Auth Manager and send the following request to obtain an access token.
 
-* Local: http://localhost:5001/API/v1.0/User/Account/Login
-* Método: POST;
-* Header: Content-Type: application/json;
-* Body: 
+* URL is `http://localhost:5001/API/v1.0/User/Account/Login`.
+* Method is `POST`.
+* Header is `Content-Type: application/json`.
+* Request body
 ```
 {
    "UserName":"{username}",
    "Password":""
 }
 ```
-* Response:
+* Example response
 ```
 {
    "AccessToken": "",
@@ -39,11 +39,11 @@ Para autenticar-se na aplicação SC.SocialObserver Analytics com Políticas de 
 }
 ```
 
-## Configurações estáticas de ambientes
-Diversas configurações estáticas são necessárias para o funcionamento correto da aplicação. Entre estas, estão: Autenticação e Autorização, Banco de Dados, CORS, Culture e Swagger.
+## Environment settings
+The application requires settings for authentication and authorization, the database, CORS, supported locales, and Swagger.
 
-### Configurações de segurança para o token JWT (JWKS)
-O arquivo de configuração appsettings.{*environment*}.json deve conter, dentro do objeto *BaseAuthSettings*, o objeto:
+### JWT signing settings (JWKS)
+Add this object to `BaseAuthSettings` in `appsettings.{environment}.json`.
 ```
 {
   "JwksSettings": {
@@ -56,8 +56,8 @@ O arquivo de configuração appsettings.{*environment*}.json deve conter, dentro
   }
 }
 ```
-### Configurações de segurança para as Políticas de Autorização
-Visto que o controle completo dos perfis de autorização ainda não está em operação atualmente, as aplicações contam com todos os perfis que já foram apresentados/usados em algum momento. Portanto, o arquivo de configuração appsettings.{*environment*}.json deve conter, dentro do objeto *BaseAuthSettings*, o objeto
+### Authorization policy settings
+The application defines the authorization profiles it uses in its configuration. Add this object to `BaseAuthSettings` in `appsettings.{environment}.json`.
 ```
 {
   "AuthorizationPolicySettings": {
@@ -200,8 +200,8 @@ Visto que o controle completo dos perfis de autorização ainda não está em op
   }
 }
 ```
-### Configurações de validação para a Autenticação dos tokens JWT
-O objecto *BaseAuthSettings* deve conter o objeto:
+### JWT validation settings
+Add this object to `BaseAuthSettings`.
 ```
 {
 	"JwtAuthenticationSettings": {
@@ -218,8 +218,8 @@ O objecto *BaseAuthSettings* deve conter o objeto:
 	}
 }
 ```
-### Configurações de Cross-Origin Resource Sharing - CORS
-A configuração de CORS foi montada como provisionamento futuro. Ou seja, não é enforçada mas está disponível. Para que seja disponibilizada em código, o arquivo appsettings.{*environment*}.json deve conter o objeto:
+### Cross-origin resource sharing (CORS) settings
+Add this object to `appsettings.{environment}.json` to configure CORS.
 ```
 {
     "BaseCorsPolicySettings": {
@@ -230,15 +230,15 @@ A configuração de CORS foi montada como provisionamento futuro. Ou seja, não 
   }
 }
 ```
-### Configurações de bancos de dados
-As configurações de bancos de dados ainda são locais, visto que os ambientes de Desenvolvimento, Homologação e/ou Produção ainda não estão disponíveis. A configuração suporta bancos MySQL e MSSQL Server. Para aplicá-las, o campo *DatabaseType* pode ser alterado de 0 (MySQL) para 1 (MSSQL). O arquivo appsettings.{*environment*}.json deve conter o objeto:
+### Database settings
+For local development, set `DatabaseType` to `0` for MySQL or MariaDB, or `1` for SQL Server. Add this object to `appsettings.{environment}.json`.
 ```
 {
   "BaseContextSettings": {
 	  "ConnectionStrings": [
 	    {
-	      "ConnectionStringMySQL": "server=127.0.0.1;port=3306;database=dbSCSocialObserverAnalytics_Development;uid={seu_usuário};password=",
-	      "ConnectionStringSQLServer": "Data Source={sua_instância}; Initial Catalog=dbSCSocialObserverAnalytics_Development; Integrated Security=False; User Id={seu_usuário}; Password=; TrustServerCertificate=true",
+	      "ConnectionStringMySQL": "server=127.0.0.1;port=3306;database=dbSCSocialObserverAnalytics_Development;uid={your_username};password=",
+	      "ConnectionStringSQLServer": "Data Source={your_instance}; Initial Catalog=dbSCSocialObserverAnalytics_Development; Integrated Security=False; User Id={your_username}; Password=; TrustServerCertificate=true",
 	      "ContextName": "SCSocialObserverAnalyticsContext",
 	      "DatabaseType": 0
 	    }
@@ -246,8 +246,8 @@ As configurações de bancos de dados ainda são locais, visto que os ambientes 
 	}
 }
 ```
-### Configurações de cultura
-As configurações de cultura estabelecem quais as culturas suportadas pelos controladores da API. O arquivo appsettings.{*environment*}.json deve conter o objeto:
+### Locale settings
+These settings define which locales the API controllers support. Add this object to `appsettings.{environment}.json`.
 ```
 {
 	"BaseControllersSettings": {
@@ -258,8 +258,8 @@ As configurações de cultura estabelecem quais as culturas suportadas pelos con
 	}
 }
 ```
-### Configurações de Swagger
-O arquivo appsettings.{*environment*}.json deve conter o objeto:
+### Swagger settings
+Add this object to `appsettings.{environment}.json`.
 ```
 {
 	"BaseSwaggerSettings": {
@@ -282,8 +282,8 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 	}
 }
 ```
-### Configurações de conexão com o sistema SC.SocialObserver Scraper:
-O arquivo appsettings.{*environment*}.json deve conter o objeto:
+### SC.SocialObserver Scraper connection settings
+Add this object to `appsettings.{environment}.json`.
 ```
 {
 	"SCSocialObserverScraperSettings": {
@@ -296,57 +296,57 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 }
 ```
 
-## Funcionalidades
+## Features
 
 1. **Admin - Common Structures**:
-> * POST - <u>/API/v1.0/Admin/CommonStructure/ImportScrapers</u>: _importação dos Scrapers do sistema SC.SocialObserver Scraper;_
-> * POST - <u>/API/v1.0/Admin/CommonStructure/ImportScraperRuns/{scraperId}</u>: _importação das Runs do sistema SC.SocialObserver Scraper para um dado Scraper;_
-> * GET - <u>/API/v1.0/Admin/CommonStructure/ListScrapers</u>: _listagem dos Scrapers já importados;_
-> * GET - <u>/API/v1.0/Admin/CommonStructure/ListScraperRuns/{scraperId}</u>: _listagem das Runs já importadas._
+> * POST - <u>/API/v1.0/Admin/CommonStructure/ImportScrapers</u>: _imports scrapers from SC.SocialObserver Scraper._
+> * POST - <u>/API/v1.0/Admin/CommonStructure/ImportScraperRuns/{scraperId}</u>: _imports runs for a given scraper from SC.SocialObserver Scraper._
+> * GET - <u>/API/v1.0/Admin/CommonStructure/ListScrapers</u>: _lists imported scrapers._
+> * GET - <u>/API/v1.0/Admin/CommonStructure/ListScraperRuns/{scraperId}</u>: _lists imported runs._
 
 2. **Admin - Instagram Grouped Data**:
-> * GET - <u>/API/v1.0/Admin/InstagramGroupedData/ImportInstagramProfilesData</u>: _importação e agrupamento dos dados de dataset de Instagram Profile Scraper Dataset disponíveis no SC.SocialObserver Scraper_;
-> * POST - <u>/API/v1.0/Admin/InstagramGroupedData/ImportInstagramData</u>: _importação e agrupamento dos dados de dataset de Instagram Scraper Dataset disponíveis no SC.SocialObserver Scraper e filtrados pelos Instagram Profiles já importados pelo SC.SocialObserver Analytics_;
-> * POST - <u>/API/v1.0/Admin/InstagramGroupedData</u>: _listagem dos dados de Instagram Grouped Data referentes aos datasets já importados e agrupados._
+> * GET - <u>/API/v1.0/Admin/InstagramGroupedData/ImportInstagramProfilesData</u>: _imports and groups Instagram profile datasets from SC.SocialObserver Scraper._
+> * POST - <u>/API/v1.0/Admin/InstagramGroupedData/ImportInstagramData</u>: _imports and groups Instagram datasets from SC.SocialObserver Scraper for profiles already imported into Analytics._
+> * POST - <u>/API/v1.0/Admin/InstagramGroupedData</u>: _lists grouped Instagram data._
 
-## Estrutura de dados - MySQL Maria DB
+## Data structure - MySQL and MariaDB
 
 1.	**CommonScraperProcesses**
 
-    |Nome|Anulável|Tipo|Precisão|Chave|
+    |Name|Nullable|Type|Precision|Key|
     |--|--|--|--|--|
-    |Id|	Não|	varchar(36)|	-|	PRI|
-    |Created|	Não|	varchar(33)|	-|	-|
-    |Modified|	Sim|	varchar(33)|	-|	-|
-    |Removed|	Sim|	varchar(33)|	-|	-|
-    |Title|	Não|	varchar(100)|	-|	-|
-    |Name|	Não|	varchar(100)|	-|	-|
-    |Status|	Não|	int(11)|	10|	-|
+    |Id|	No|	varchar(36)|	-|	PRI|
+    |Created|	No|	varchar(33)|	-|	-|
+    |Modified|	Yes|	varchar(33)|	-|	-|
+    |Removed|	Yes|	varchar(33)|	-|	-|
+    |Title|	No|	varchar(100)|	-|	-|
+    |Name|	No|	varchar(100)|	-|	-|
+    |Status|	No|	int(11)|	10|	-|
 
 ---
 
 2. **InstagramGroupedData**
 
-    |Nome|Anulável|Tipo|Precisão|Chave|
+    |Name|Nullable|Type|Precision|Key|
     |--|--|--|--|--|
-    |Id|	Não|	varchar(36)|	-|	PRI|
-    |FullName|	Sim|	varchar(150)|	-|	-|
-    |ProfileName|	Não|	varchar(150)|	-|	-|
-    |Followers|	Não|	int(11)|	10|	-|
-    |Likes|	Não|	int(11)|	10|	-|
-    |Comments|	Não|	int(11)|	10|	-|
-    |Play|	Não|	int(11)|	10|	-|
-    |Posts|	Não|	int(11)|	10|	-|
-    |InputUrl|	Não|	varchar(300)|	-|	-|
-    |Status|	Não|	int(11)|	10|	-|
-    |Timestamp|	Não|	varchar(33)|	-|	-|
-    |Start|	Sim|	date|	-|	-|
-    |End|	Sim|	date|	-|	-|
-    |Created|	Não|	varchar(33)|	-|	-|
-    |Modified|	Sim|	varchar(33)|	-|	-|
-    |Removed|	Sim|	varchar(33)|	-|	-|
-    |InstagramProfileRunId|	Não|	varchar(36)|	-|	MUL|
-    |InstagramRunId|	Sim|	varchar(36)|	-|	MUL|
+    |Id|	No|	varchar(36)|	-|	PRI|
+    |FullName|	Yes|	varchar(150)|	-|	-|
+    |ProfileName|	No|	varchar(150)|	-|	-|
+    |Followers|	No|	int(11)|	10|	-|
+    |Likes|	No|	int(11)|	10|	-|
+    |Comments|	No|	int(11)|	10|	-|
+    |Play|	No|	int(11)|	10|	-|
+    |Posts|	No|	int(11)|	10|	-|
+    |InputUrl|	No|	varchar(300)|	-|	-|
+    |Status|	No|	int(11)|	10|	-|
+    |Timestamp|	No|	varchar(33)|	-|	-|
+    |Start|	Yes|	date|	-|	-|
+    |End|	Yes|	date|	-|	-|
+    |Created|	No|	varchar(33)|	-|	-|
+    |Modified|	Yes|	varchar(33)|	-|	-|
+    |Removed|	Yes|	varchar(33)|	-|	-|
+    |InstagramProfileRunId|	No|	varchar(36)|	-|	MUL|
+    |InstagramRunId|	Yes|	varchar(36)|	-|	MUL|
     ```mermaid
     graph LR
     A(InstagramGroupedData) === FK_InstagramProfileRunId  ==> B(ScraperRunProcesses)
@@ -356,30 +356,30 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 
 3. **InstagramIndexes**
 
-    |Nome|Anulável|Tipo|Precisão|Chave|
+    |Name|Nullable|Type|Precision|Key|
     |--|--|--|--|--|
-    |Id|	Não|	varchar(36)|	-|	PRI|
-    |FullName|	Sim|	varchar(150)|	-|	-|
-    |ProfileName|	Não|	varchar(150)|	-|	-|
-    |InputUrl|	Não|	varchar(300)|	-|	-|
-    |Followers|	Não|	int(11)|	10|	-|
-    |Likes|	Não|	int(11)|	10|	-|
-    |Comments|	Não|	int(11)|	10|	-|
-    |Play|	Não|	int(11)|	10|	-|
-    |Posts|	Não|	int(11)|	10|	-|
-    |Timestamp|	Não|	varchar(33)|	-|	-|
-    |Interval|	Não|	int(11)|	10|	-|
-    |Eₐ|	Não|	decimal(20,10)|	20|	-|
-    |TAₐ|	Não|	decimal(20,10)|	20|	-|
-    |TF|	Não|	decimal(20,10)|	20|	-|
-    |TFⁿ|	Não|	decimal(20,10)|	20|	-|
-    |I|	Não|	decimal(20,10)|	20|	-|
-    |SCSocialObserverᵖ|	Não|	decimal(20,10)|	20|	-|
-    |Created|	Não|	varchar(33)|	-|	-|
-    |Modified|	Sim|	varchar(33)|	-|	-|
-    |Removed|	Sim|	varchar(33)|	-|	-|
-    |Status|	Não|	int(11)|	10|	-|
-    |InstagramGroupedDataId|	Não|	varchar(36)|	-|	MUL|
+    |Id|	No|	varchar(36)|	-|	PRI|
+    |FullName|	Yes|	varchar(150)|	-|	-|
+    |ProfileName|	No|	varchar(150)|	-|	-|
+    |InputUrl|	No|	varchar(300)|	-|	-|
+    |Followers|	No|	int(11)|	10|	-|
+    |Likes|	No|	int(11)|	10|	-|
+    |Comments|	No|	int(11)|	10|	-|
+    |Play|	No|	int(11)|	10|	-|
+    |Posts|	No|	int(11)|	10|	-|
+    |Timestamp|	No|	varchar(33)|	-|	-|
+    |Interval|	No|	int(11)|	10|	-|
+    |Eₐ|	No|	decimal(20,10)|	20|	-|
+    |TAₐ|	No|	decimal(20,10)|	20|	-|
+    |TF|	No|	decimal(20,10)|	20|	-|
+    |TFⁿ|	No|	decimal(20,10)|	20|	-|
+    |I|	No|	decimal(20,10)|	20|	-|
+    |SCSocialObserverᵖ|	No|	decimal(20,10)|	20|	-|
+    |Created|	No|	varchar(33)|	-|	-|
+    |Modified|	Yes|	varchar(33)|	-|	-|
+    |Removed|	Yes|	varchar(33)|	-|	-|
+    |Status|	No|	int(11)|	10|	-|
+    |InstagramGroupedDataId|	No|	varchar(36)|	-|	MUL|
     ```mermaid
     graph LR
     A(InstagramIndexes) === FK_InstagramGroupedDataId  ==> B(InstagramGroupedData)
@@ -387,62 +387,46 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 ---
 4. **ScraperRunProcesses**
 
-    |Nome|Anulável|Tipo|Precisão|Chave|
+    |Name|Nullable|Type|Precision|Key|
     |--|--|--|--|--|
-    |Id|	Não|	varchar(36)|	-|	PRI|
-    |Created|	Não|	varchar(33)|	-|	-|
-    |Modified|	Sim|	varchar(33)|	-|	-|
-    |Removed|	Sim|	varchar(33)|	-|	-|
-    |Status|	Não|	int(11)|	10|	-|
-    |Imported|	Não|	bit(1)|	1|	-|
-    |Processed|	Não|	bit(1)|	1|	-|
-    |Timestamp|	Não|	varchar(33)|	-|	-|
-    |ScraperId|	Não|	varchar(36)|	-|	MUL|  
+    |Id|	No|	varchar(36)|	-|	PRI|
+    |Created|	No|	varchar(33)|	-|	-|
+    |Modified|	Yes|	varchar(33)|	-|	-|
+    |Removed|	Yes|	varchar(33)|	-|	-|
+    |Status|	No|	int(11)|	10|	-|
+    |Imported|	No|	bit(1)|	1|	-|
+    |Processed|	No|	bit(1)|	1|	-|
+    |Timestamp|	No|	varchar(33)|	-|	-|
+    |ScraperId|	No|	varchar(36)|	-|	MUL|
     ```mermaid
     graph LR
     A(ScraperRunProcesses) === FK_ScraperId  ==> B(CommonScraperProcesses)
     ```
-## Ambiente local e execução
+## Local setup and execution
 
- 1. **Requisitos**
+ 1. **Requirements**
 
- - Banco de dados - My SQL Maria DB v. 10.5.9 (pode ser obtido no link [Download Maria DB](https://mariadb.org/download/?t=mariadb&p=mariadb&r=11.3.0)), e
- - Runtime do .NET Core 8.0 instalado (pode ser obtido no link [Download do .NET](https://dotnet.microsoft.com/en-us/download/dotnet)).
+ - MariaDB 10.5.9, available from the [MariaDB download page](https://mariadb.org/download/?t=mariadb&p=mariadb&r=11.3.0).
+ - .NET 8.0 SDK, available from the [.NET download page](https://dotnet.microsoft.com/en-us/download/dotnet).
 
- 2. **Configurações locais**
+ 2. **Local settings**
 
-	> No presente momento da aplicação, a única configuração local a ser
-	> feita é a de conexão com o banco de dados local.
-	
- - Navegue até o arquivo **appsettings.json**, abra-o com algum editor de texto e altere a propriedade **ContextSettings.ConnectionStrings[0].ConnectionString**, preenchendo seu valor com as suas credenciais locais de conexão ao seu banco de dados:
-	```
-	{
-	  	"BaseContextSettings": {
-			  "ConnectionStrings": [
-				{
-			      		"ConnectionStringMySQL": "server=127.0.0.1;port=3306;database=dbSCSocialObserverAnalytics_Development;uid={seu_usuário};password=",
-			      		"ConnectionStringSQLServer": "Data Source={sua_instância}; Initial Catalog=dbSCSocialObserverAnalytics_Development; Integrated Security=False; User Id={seu_usuário}; Password=; TrustServerCertificate=true",
-			      		"ContextName": "SCSocialObserverAnalyticsContext",
-			      		"DatabaseType": 0
-			    	}
-			]
-		}
-	}
-	```
- 3. **Execução local**
+ - Set `BaseContextSettings__ConnectionStrings__0__ConnectionStringMySQL` in the service process to the connection string for `dbSCSocialObserverAnalytics_Development`. See the [repository setup instructions](../../README.md#local-passwords-secrets-and-settings) for the connection string, JWT keys, and any other credentials this service requires.
 
-	>As instruções dadas são válidas para:
-	> - Windows PowerShell;
-	> - Developer PowerShell  for VS 2022 (dentro ou fora da IDE do VS 2022), e
-	> - Windows Command Prompt,
+ 3. **Running locally**
+
+	> Run the commands in order in one of these shells.
+	> - Windows PowerShell
+	> - Developer PowerShell for Visual Studio 2022, inside or outside the IDE
+	> - Windows Command Prompt
 	> 
-	>e devem ser executas na ordem dada.
+	> Follow the order shown below.
 
-- Dentro do prompt de comando escolhido, execute o comando seguinte para verificar se o runtime do .NET está disponível:
+- Run `dotnet --info` to confirm that the .NET SDK is installed.
 
 		dotnet --info
 		
-	O resultado do comando deve iniciar com informações similares a:
+	The output includes the installed SDK version and runtime information.
 
 		.NET SDK:
 			Version:           9.0.201
@@ -465,12 +449,12 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 		.NET SDKs installed:
 			9.0.201 [C:\Program Files\dotnet\sdk]
   
-- Dentro do prompt de comando escolhido, navegue até a pasta raiz do projeto, onde se localiza o arquivo de solução do mesmo `*.sln`. Após navegar, liste os itens presentes no diretório e verifique se está no local correto antes de continuar:
+- Open the directory that contains the `.sln` file and list its contents to confirm you are in the right place.
 
-		cd {diretório raiz do projeto}
+		cd "{solution directory}"
 		dir
 	
-	O resultado da listagem (comando: `dir`) deverá exibir algo como:
+	Example directory listing
 
 		Mode                 LastWriteTime         Length Name
 		----                 -------------         ------ ----
@@ -483,26 +467,25 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 		d-----          5/5/2025   3:26 PM                SC.SocialObserver.BaseLibraries
 		-a----          5/5/2025   3:26 PM           5513 SC.SocialObserver.Analytics.sln
 
-- Para garantir que todas as dependências necessárias estão disponíveis, limpe o projeto e restaure as dependências, executando os 02 comandos seguintes:
+- Clean the solution and restore its dependencies.
 
 	    dotnet clean
 	    dotnet restore
 
-- Após a execução destas operações, bastará certificar-se de que a aplicação está possível de ser compilada sem erros. Para isso, execute o comando:
+- Build the solution.
 
 		dotnet build
 
-	O resultado deve exibir:
+	A successful build reports `Build succeeded.` and lists the number of warnings and errors.
 
 		Build succeeded.
 			0 Warning(s)
 			0 Error(s)
 
-- Após a execução destas operações, restará executar a aplicação. Após o início da execução, o mesmo já estará disponível no endereço determinado no arquivo **launchSettings.json**. Para iniciar a aplicação, navegue até a pasta que contém o projeto de serviço de API `{*.Service.csproj}`. Nesta pasta, execute a aplicação passando o nome do arquivo de projeto como parâmetro/argumento. Considerando que ainda "estamos" na pasta raiz do projeto, siga os comandos:
+- From the solution directory, run the service using the `HTTP DEV` profile.
 
-		cd src\SC.SocialObserver.Analytics.Service
-		dotnet run --project SC.SocialObserver.Analytics.Service.csproj
-		
-	Visite o endereço de execução da aplicação e certifique-se de que a mesma funciona como esperado:
-	https://localhost:5002/swagger/index.html
-	para encerrar a execução da aplicação, basta executar o comando `Ctrl+C` no prompt de comando usado.
+		cd "SC.SocialObserver.Analytics.Service"
+		dotnet run --project "SC.SocialObserver.Analytics.Service.csproj" --launch-profile "HTTP DEV"
+
+	Open Swagger at <https://localhost:5006/swagger/index.html> to confirm that the application is running.
+	Press `Ctrl+C` to stop the application.

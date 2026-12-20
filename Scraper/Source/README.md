@@ -1,37 +1,37 @@
-# Social Observer - Sistema Web: SC.SocialObserver Scraper .NET API
+# Social Observer - Web System: SC.SocialObserver Scraper .NET API
 
-![description](https://github.com/relatorio-brasil/sc-socialobserver-api-scraper/blob/dev/SC.SocialObserver.Scraper/SC.SocialObserver.Scraper.Service/wwwroot/Image/01.png)
+![Social Observer](https://github.com/relatorio-brasil/sc-socialobserver-api-scraper/blob/dev/SC.SocialObserver.Scraper/SC.SocialObserver.Scraper.Service/wwwroot/Image/01.png)
 
-**Serviço Web (API) de ferramentas de importação de dados de redes sociais .NET API.**
+**Web API for importing social media data.**
 
-> Repositório destinado aos serviços .NET de obtenção de dados de redes sociais. Atualmente, tais dados são oriundos do sistema APIFY de aquisição de dados por scrapers.
-> **Atualizar este arquivo com instruções importantes à equipe de desenvolvimento.**
+> Scraper imports social media data collected by Apify.
+> **Keep this file up to date with the instructions the development team needs.**
 
-# Requisitos técnicos do projeto
+# Technical requirements
 
-* .NET 8.0 LTS;
-* Seguir estilo de código proposto pela Microsoft;
-* Seguir padrões de arquitetura;
-* Manter documentação XML do código.
+* .NET 8.0 LTS.
+* Follow Microsoft's coding style.
+* Follow the project's architectural conventions.
+* Maintain XML documentation for the code.
 
-## Autenticação
-A autenticação de cada aplicação será realizada pela associação das informações: **Token de Acesso, Políticas de Autenticação e Autorização e Chaves de Assinatura**.
-Para autenticar-se na aplicação SC.SocialObserver Scraper com Políticas de Autenticação e Autorização Configuradas, assim como as Chaves de Assinatura, é necessário possuir o Token de Acesso obtido diretamente do sistema **SC.SocialObserver Auth Manager**.
+## Authentication
+The APIs use signed access tokens to authenticate requests and authorization policies to control access.
+Obtain an access token from **SC.SocialObserver Auth Manager** before calling protected SC.SocialObserver Scraper endpoints.
 
-### Obtenção do Token de Autenticação:
-> No presente momento, o sistema de autenticação SC.SocialObserver Auth Manager ainda não está em ambientes de Desenvolvimento, Homologação e/ou Produção. Portanto, deve ser executado localmente para permitir a obtenção do Token de Acesso.
+### Getting an access token
+> For local development, start SC.SocialObserver Auth Manager and send the following request to obtain an access token.
 
-* Local: http://localhost:5001/API/v1.0/User/Account/Login
-* Método: POST;
-* Header: Content-Type: application/json;
-* Body: 
+* URL is `http://localhost:5001/API/v1.0/User/Account/Login`.
+* Method is `POST`.
+* Header is `Content-Type: application/json`.
+* Request body
 ```
 {
    "UserName":"{username}",
    "Password":""
 }
 ```
-* Response:
+* Example response
 ```
 {
    "AccessToken": "",
@@ -39,11 +39,11 @@ Para autenticar-se na aplicação SC.SocialObserver Scraper com Políticas de Au
 }
 ```
 
-## Configurações estáticas de ambientes
-Diversas configurações estáticas são necessárias para o funcionamento correto da aplicação. Entre estas, estão: Autenticação e Autorização, Banco de Dados, CORS, Culture e Swagger.
+## Environment settings
+The application requires settings for authentication and authorization, the database, CORS, supported locales, and Swagger.
 
-### Configurações de segurança para o token JWT (JWKS)
-O arquivo de configuração appsettings.{*environment*}.json deve conter, dentro do objeto *BaseAuthSettings*, o objeto:
+### JWT signing settings (JWKS)
+Add this object to `BaseAuthSettings` in `appsettings.{environment}.json`.
 ```
 {
   "JwksSettings": {
@@ -56,8 +56,8 @@ O arquivo de configuração appsettings.{*environment*}.json deve conter, dentro
   }
 }
 ```
-### Configurações de segurança para as Políticas de Autorização
-Visto que o controle completo dos perfis de autorização ainda não está em operação atualmente, as aplicações contam com todos os perfis que já foram apresentados/usados em algum momento. Portanto, o arquivo de configuração appsettings.{*environment*}.json deve conter, dentro do objeto *BaseAuthSettings*, o objeto
+### Authorization policy settings
+The application defines the authorization profiles it uses in its configuration. Add this object to `BaseAuthSettings` in `appsettings.{environment}.json`.
 ```
 {
   "AuthorizationPolicySettings": {
@@ -200,8 +200,8 @@ Visto que o controle completo dos perfis de autorização ainda não está em op
   }
 }
 ```
-### Configurações de validação para a Autenticação dos tokens JWT
-O objecto *BaseAuthSettings* deve conter o objeto:
+### JWT validation settings
+Add this object to `BaseAuthSettings`.
 ```
 {
 	"JwtAuthenticationSettings": {
@@ -218,8 +218,8 @@ O objecto *BaseAuthSettings* deve conter o objeto:
 	}
 }
 ```
-### Configurações de Cross-Origin Resource Sharing - CORS
-A configuração de CORS foi montada como provisionamento futuro. Ou seja, não é enforçada mas está disponível. Para que seja disponibilizada em código, o arquivo appsettings.{*environment*}.json deve conter o objeto:
+### Cross-origin resource sharing (CORS) settings
+Add this object to `appsettings.{environment}.json` to configure CORS.
 ```
 {
     "BaseCorsPolicySettings": {
@@ -230,15 +230,15 @@ A configuração de CORS foi montada como provisionamento futuro. Ou seja, não 
   }
 }
 ```
-### Configurações de bancos de dados
-As configurações de bancos de dados ainda são locais, visto que os ambientes de Desenvolvimento, Homologação e/ou Produção ainda não estão disponíveis. A configuração suporta bancos MySQL e MSSQL Server. Para aplicá-las, o campo *DatabaseType* pode ser alterado de 0 (MySQL) para 1 (MSSQL). O arquivo appsettings.{*environment*}.json deve conter o objeto:
+### Database settings
+For local development, set `DatabaseType` to `0` for MySQL or MariaDB, or `1` for SQL Server. Add this object to `appsettings.{environment}.json`.
 ```
 {
 	"BaseContextSettings": {
 		"ConnectionStrings": [
 			{
-		      "ConnectionStringMySQL": "server=127.0.0.1;port=3306;database=dbSCSocialObserverScraper_Development;uid={seu_usuário};password=",
-		      "ConnectionStringSQLServer": "Data Source={sua_instância}; Initial Catalog=dbSCSocialObserverScraper_Development; Integrated Security=False; User Id={seu_usuário}; Password=; TrustServerCertificate=true",
+		      "ConnectionStringMySQL": "server=127.0.0.1;port=3306;database=dbSCSocialObserverScraper_Development;uid={your_username};password=",
+		      "ConnectionStringSQLServer": "Data Source={your_instance}; Initial Catalog=dbSCSocialObserverScraper_Development; Integrated Security=False; User Id={your_username}; Password=; TrustServerCertificate=true",
 		      "ContextName": "SCSocialObserverScraperContext",
 		      "DatabaseType": 0
 	    }
@@ -246,8 +246,8 @@ As configurações de bancos de dados ainda são locais, visto que os ambientes 
 	}
 }
 ```
-### Configurações de cultura
-As configurações de cultura estabelecem quais as culturas suportadas pelos controladores da API. O arquivo appsettings.{*environment*}.json deve conter o objeto:
+### Locale settings
+These settings define which locales the API controllers support. Add this object to `appsettings.{environment}.json`.
 ```
 {
 	"BaseControllersSettings": {
@@ -258,8 +258,8 @@ As configurações de cultura estabelecem quais as culturas suportadas pelos con
 	}
 }
 ```
-### Configurações de Swagger
-O arquivo appsettings.{*environment*}.json deve conter o objeto:
+### Swagger settings
+Add this object to `appsettings.{environment}.json`.
 ```
 {
 	"BaseSwaggerSettings": {
@@ -282,8 +282,8 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 	}
 }
 ```
-### Configurações de conexão com o sistema APIFY:
-O arquivo appsettings.{*environment*}.json deve conter o objeto:
+### Apify connection settings
+Add this object to `appsettings.{environment}.json`.
 ```
 {
 	"ApiFySettings": {
@@ -296,7 +296,7 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 	}
 }
 ```
-### Configurações de Scrapers APIFY ativos:
+### Active Apify scraper settings
 ```
 {
 	"ScraperSettings": {
@@ -308,72 +308,72 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 }
 ```
 
-## Funcionalidades
+## Features
 
 1. **Admin - Instagram Datasets**:
-> * <u>GET - /API/v1.0/Admin/InstagramDataset</u>: _listagem de Instagram Scraper Datasets importados;_
-> * <u>POST - /API/v1.0/Admin/InstagramDataset/{datasetDataId}</u>: _importação de um único Instagram Scraper Dataset;_
-> * <u>POST - /API/v1.0/Admin/InstagramDataset/ImportAll/{scraperId}</u>: _importação de todos os Datasets de um único Scraper;_
-> * <u>GET - /API/v1.0/Admin/InstagramDataset/ImportAll/{scraperId}</u>: _listagem de Datasets por Run._
+> * <u>GET - /API/v1.0/Admin/InstagramDataset</u>: _lists imported Instagram scraper datasets._
+> * <u>POST - /API/v1.0/Admin/InstagramDataset/{datasetDataId}</u>: _imports a single Instagram scraper dataset._
+> * <u>POST - /API/v1.0/Admin/InstagramDataset/ImportAll/{scraperId}</u>: _imports all datasets for a single scraper._
+> * <u>GET - /API/v1.0/Admin/InstagramDataset/ImportAll/{scraperId}</u>: _lists datasets by run._
 
 2. **Admin - Instagram Profile Datasets**:
-> * <u>GET - /API/v1.0/Admin/InstagramProfileDataset</u>: _listagem de Instagram Profile Scraper Datasets importados;_
-> * <u>POST -/API/v1.0/Admin/InstagramProfileDataset/{datasetDataId}</u>: _importação de um único Instagram Profile Scraper Dataset;_
-> * <u>POST - /API/v1.0/Admin/InstagramProfileDataset/ImportAll/{scraperId}</u>: _importação de todos os Datasets de um único Scraper;_
-> * <u>GET - /API/v1.0/Admin/InstagramProfileDataset/ListByRun</u>: _listagem de Datasets por Run._
+> * <u>GET - /API/v1.0/Admin/InstagramProfileDataset</u>: _lists imported Instagram profile scraper datasets._
+> * <u>POST - /API/v1.0/Admin/InstagramProfileDataset/{datasetDataId}</u>: _imports a single Instagram profile scraper dataset._
+> * <u>POST - /API/v1.0/Admin/InstagramProfileDataset/ImportAll/{scraperId}</u>: _imports all datasets for a single scraper._
+> * <u>GET - /API/v1.0/Admin/InstagramProfileDataset/ListByRun</u>: _lists datasets by run._
 
 3. **Admin - Runs**:
-> * <u>POST - /API/v1.0/Admin/Run</u>: _criação de uma lista de Scraper Runs_;
-> * <u>GET - /API/v1.0/Admin/Run</u>: _listagem de Scraper Runs já criadas/importadas_;
-> * <u>GET - /API/v1.0/Admin/Run/{id}</u>: _obtenção de uma única Run por Id_;
-> * <u>GET - /API/v1.0/Admin/Run/ListFromApiFy</u>: _listagem de Runs do APIFY, filtradas por Scraper_.
+> * <u>POST - /API/v1.0/Admin/Run</u>: _creates a list of scraper runs._
+> * <u>GET - /API/v1.0/Admin/Run</u>: _lists existing scraper runs._
+> * <u>GET - /API/v1.0/Admin/Run/{id}</u>: _gets a single run by ID._
+> * <u>GET - /API/v1.0/Admin/Run/ListFromApiFy</u>: _lists Apify runs filtered by scraper._
 
 4. **Admin - Scrapers**:
-> * <u>POST - /API/v1.0/Admin/Scraper</u>: _criação de uma lista de Scrapers_;
-> * <u>GET - /API/v1.0/Admin/Scraper</u>: _listagem de Scrapers já criados/importados_;
-> * <u>GET - /API/v1.0/Admin/Scraper/{id}</u>: _obtenção de um único Scraper por Id_;
-> * <u>GET - /API/v1.0/Admin/Scraper/GetFromApiFy/{id}</u>: _obtenção de um único Scraper do APIFY_;
-> * <u>GET - /API/v1.0/Admin/Scraper/ListFromApiFy</u>: _listagem de Scrapers do APIFY_.
+> * <u>POST - /API/v1.0/Admin/Scraper</u>: _creates a list of scrapers._
+> * <u>GET - /API/v1.0/Admin/Scraper</u>: _lists scrapers already created or imported._
+> * <u>GET - /API/v1.0/Admin/Scraper/{id}</u>: _gets a single scraper by ID._
+> * <u>GET - /API/v1.0/Admin/Scraper/GetFromApiFy/{id}</u>: _gets a single scraper from Apify._
+> * <u>GET - /API/v1.0/Admin/Scraper/ListFromApiFy</u>: _lists Apify scrapers._
 
-## Estrutura de dados - MySQL Maria DB
+## Data structure - MySQL and MariaDB
 
 1.	**CommonScrapers**
 
-    |Nome|Anulável|Tipo|Precisão|Chave|
+    |Name|Nullable|Type|Precision|Key|
     |--|--|--|--|--|
-    |Id|	Não|	varchar(36)|	-|	PRI|
-    |Created|	Não|	varchar(33)|	-|	-|
-    |Modified|	Sim|	varchar(33)|	-|	-|
-    |Removed|	Sim|	varchar(33)|	-|	-|
-    |Status|	Não|	int(11)|	10|	-|
-    |DataId|	Não|	varchar(50)|	-|	UNI|
-    |Title|	Não|	varchar(100)|	-|	-|
-    |Description|	Não|	text|	-|	-|
-    |Name|	Não|	varchar(100)|	-|	-|
-    |CreatedAt|	Não|	varchar(33)|	-|	-|
-    |ModifiedAt|	Sim|	varchar(33)|	-|	-|
+    |Id|	No|	varchar(36)|	-|	PRI|
+    |Created|	No|	varchar(33)|	-|	-|
+    |Modified|	Yes|	varchar(33)|	-|	-|
+    |Removed|	Yes|	varchar(33)|	-|	-|
+    |Status|	No|	int(11)|	10|	-|
+    |DataId|	No|	varchar(50)|	-|	UNI|
+    |Title|	No|	varchar(100)|	-|	-|
+    |Description|	No|	text|	-|	-|
+    |Name|	No|	varchar(100)|	-|	-|
+    |CreatedAt|	No|	varchar(33)|	-|	-|
+    |ModifiedAt|	Yes|	varchar(33)|	-|	-|
 
 ---
 
 2. **InstagramProfileScraperDatasets**
 
-    |Nome|Anulável|Tipo|Precisão|Chave|
+    |Name|Nullable|Type|Precision|Key|
     |--|--|--|--|--|
-    |Id|	Não|	varchar(36)|	-|	PRI|
-    |Created|	Não|	varchar(33)|	-|	-|
-    |Modified|	Sim|	varchar(33)|	-|	-|
-    |Removed|	Sim|	varchar(33)|	-|	-|
-    |Status|	Não|	int(11)|	10|	-|
-    |DataId|	Não|	varchar(50)|	-|	-|
-    |Url|	Não|	varchar(300)|	-|	-|
-    |InputUrl|	Não|	varchar(300)|	-|	-|
-    |UserName|	Não|	varchar(150)|	-|	MUL|
-    |FullName|	Não|	varchar(150)|	-|	-|
-    |FollowersCount|	Sim|	int(11)|	10|	-|
-    |Verified|	Sim|	bit(1)|	1|	-|
-    |Timestamp|	Não|	varchar(33)|	-|	-|
-    |RunId|	Não|	varchar(36)|	-|	MUL|
-    |FullObject|	Não|	longtext|	-|	-|
+    |Id|	No|	varchar(36)|	-|	PRI|
+    |Created|	No|	varchar(33)|	-|	-|
+    |Modified|	Yes|	varchar(33)|	-|	-|
+    |Removed|	Yes|	varchar(33)|	-|	-|
+    |Status|	No|	int(11)|	10|	-|
+    |DataId|	No|	varchar(50)|	-|	-|
+    |Url|	No|	varchar(300)|	-|	-|
+    |InputUrl|	No|	varchar(300)|	-|	-|
+    |UserName|	No|	varchar(150)|	-|	MUL|
+    |FullName|	No|	varchar(150)|	-|	-|
+    |FollowersCount|	Yes|	int(11)|	10|	-|
+    |Verified|	Yes|	bit(1)|	1|	-|
+    |Timestamp|	No|	varchar(33)|	-|	-|
+    |RunId|	No|	varchar(36)|	-|	MUL|
+    |FullObject|	No|	longtext|	-|	-|
     ```mermaid
     graph LR
     A(InstagramProfileScraperDatasets) === FK_RunId  ==> B(ScrapersRuns)
@@ -382,20 +382,20 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 
 3. **InstagramScraperDatasets**
 
-    |Nome|Anulável|Tipo|Precisão|Chave|
+    |Name|Nullable|Type|Precision|Key|
     |--|--|--|--|--|
-    |Id|	Não|	varchar(36)|	-|	PRI|
-    |Created|	Não|	varchar(33)|	-|	-|
-    |Modified|	Sim|	varchar(33)|	-|	-|
-    |Removed|	Sim|	varchar(33)|	-|	-|
-    |Status|	Não|	int(11)|	10|	-|
-    |DataId|	Não|	varchar(50)|	-|	-|
-    |Url|	Não|	varchar(300)|	-|	-|
-    |InputUrl|	Não|	varchar(300)|	-|	-|
-    |Timestamp|	Não|	varchar(33)|	-|	-|
-    |RunId|	Não|	varchar(36)|	-|	MUL|
-    |InstagramProfileId|	Não|	varchar(36)|	-|	MUL|
-    |FullObject|	Não|	longtext|	-|	-|
+    |Id|	No|	varchar(36)|	-|	PRI|
+    |Created|	No|	varchar(33)|	-|	-|
+    |Modified|	Yes|	varchar(33)|	-|	-|
+    |Removed|	Yes|	varchar(33)|	-|	-|
+    |Status|	No|	int(11)|	10|	-|
+    |DataId|	No|	varchar(50)|	-|	-|
+    |Url|	No|	varchar(300)|	-|	-|
+    |InputUrl|	No|	varchar(300)|	-|	-|
+    |Timestamp|	No|	varchar(33)|	-|	-|
+    |RunId|	No|	varchar(36)|	-|	MUL|
+    |InstagramProfileId|	No|	varchar(36)|	-|	MUL|
+    |FullObject|	No|	longtext|	-|	-|
     ```mermaid
     graph LR
     A(InstagramScraperDatasets) === FK_RunId  ==> B(ScrapersRuns)
@@ -405,68 +405,52 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 
 4. **ScrapersRuns**
 
-    |Nome|Anulável|Tipo|Precisão|Chave|
+    |Name|Nullable|Type|Precision|Key|
     |--|--|--|--|--|
-    |Id|	Não|	varchar(36)|	-|	PRI|
-    |Created|	Não|	varchar(33)|	-|	-|
-    |Modified|	Sim|	varchar(33)|	-|	-|
-    |Removed|	Sim|	varchar(33)|	-|	-|
-    |Status|	Não|	int(11)|	10|	-|
-    |DataId|	Não|	varchar(50)|	-|	MUL|
-    |DataStatus|	Não|	varchar(50)|	-|	-|
-    |DatasetId|	Não|	varchar(50)|	-|	-|
-    |StartedAt|	Não|	varchar(33)|	-|	-|
-    |FinishedAt|	Não|	varchar(33)|	-|	-|
-    |Imported|	Não|	bit(1)|	1|	-|
-    |ImportingError|	Sim|	text|	-|	-|
-    |ScraperId|	Não|	varchar(36)|	-|	MUL|
+    |Id|	No|	varchar(36)|	-|	PRI|
+    |Created|	No|	varchar(33)|	-|	-|
+    |Modified|	Yes|	varchar(33)|	-|	-|
+    |Removed|	Yes|	varchar(33)|	-|	-|
+    |Status|	No|	int(11)|	10|	-|
+    |DataId|	No|	varchar(50)|	-|	MUL|
+    |DataStatus|	No|	varchar(50)|	-|	-|
+    |DatasetId|	No|	varchar(50)|	-|	-|
+    |StartedAt|	No|	varchar(33)|	-|	-|
+    |FinishedAt|	No|	varchar(33)|	-|	-|
+    |Imported|	No|	bit(1)|	1|	-|
+    |ImportingError|	Yes|	text|	-|	-|
+    |ScraperId|	No|	varchar(36)|	-|	MUL|
     ```mermaid
     graph LR
     A(ScrapersRuns) === FK_ScraperId  ==> B(CommonScrapers)
     ```	
 	
 
-## Ambiente local e execução
+## Local setup and execution
 
- 1. **Requisitos**
+ 1. **Requirements**
 
- - Banco de dados - My SQL Maria DB v. 10.5.9 (pode ser obtido no link [Download Maria DB](https://mariadb.org/download/?t=mariadb&p=mariadb&r=11.3.0)), e
- - Runtime do .NET Core 8.0 instalado (pode ser obtido no link [Download do .NET](https://dotnet.microsoft.com/en-us/download/dotnet)).
+ - MariaDB 10.5.9, available from the [MariaDB download page](https://mariadb.org/download/?t=mariadb&p=mariadb&r=11.3.0).
+ - .NET 8.0 SDK, available from the [.NET download page](https://dotnet.microsoft.com/en-us/download/dotnet).
 
- 2. **Configurações locais**
+ 2. **Local settings**
 
-	> No presente momento da aplicação, a única configuração local a ser
-	> feita é a de conexão com o banco de dados local.
-	
- - Navegue até o arquivo **appsettings.json**, abra-o com algum editor de texto e altere a propriedade **ContextSettings.ConnectionStrings[0].ConnectionString**, preenchendo seu valor com as suas credenciais locais de conexão ao seu banco de dados:
-	```
-	{
-		"BaseContextSettings": {
-			"ConnectionStrings": [
-				{
-				"ConnectionStringMySQL": "server=127.0.0.1;port=3306;database=dbSCSocialObserverScraper_Development;uid={seu_usuário};password=",
-				"ConnectionStringSQLServer": "Data Source={sua_instância}; Initial Catalog=dbSCSocialObserverScraper_Development; Integrated Security=False; User Id={seu_usuário}; Password=; TrustServerCertificate=true",
-				"ContextName": "SCSocialObserverScraperContext",
-				"DatabaseType": 0
-				}
-			]
-		}
-	}
-	```
- 3. **Execução local**
+ - Set `BaseContextSettings__ConnectionStrings__0__ConnectionStringMySQL` in the service process to the connection string for `dbSCSocialObserverScraper_Development`. See the [repository setup instructions](../../README.md#local-passwords-secrets-and-settings) for the connection string, JWT keys, and any other credentials this service requires.
 
-	>As instruções dadas são válidas para:
-	> - Windows PowerShell;
-	> - Developer PowerShell  for VS 2022 (dentro ou fora da IDE do VS 2022), e
-	> - Windows Command Prompt,
+ 3. **Running locally**
+
+	> Run the commands in order in one of these shells.
+	> - Windows PowerShell
+	> - Developer PowerShell for Visual Studio 2022, inside or outside the IDE
+	> - Windows Command Prompt
 	> 
-	>e devem ser executas na ordem dada.
+	> Follow the order shown below.
 
-- Dentro do prompt de comando escolhido, execute o comando seguinte para verificar se o runtime do .NET está disponível:
+- Run `dotnet --info` to confirm that the .NET SDK is installed.
 
 		dotnet --info
 		
-	O resultado do comando deve iniciar com informações similares a:
+	The output includes the installed SDK version and runtime information.
 
 		.NET SDK:
 			Version:           9.0.201
@@ -489,12 +473,12 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 		.NET SDKs installed:
 			9.0.201 [C:\Program Files\dotnet\sdk]
   
-- Dentro do prompt de comando escolhido, navegue até a pasta raiz do projeto, onde se localiza o arquivo de solução do mesmo `*.sln`. Após navegar, liste os itens presentes no diretório e verifique se está no local correto antes de continuar:
+- Open the directory that contains the `.sln` file and list its contents to confirm you are in the right place.
 
-		cd {diretório raiz do projeto}
+		cd "{solution directory}"
 		dir
 	
-	O resultado da listagem (comando: `dir`) deverá exibir algo como:
+	Example directory listing
 
 		Mode                 LastWriteTime         Length Name
 		----                 -------------         ------ ----
@@ -507,26 +491,25 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 		d-----          5/6/2025  11:52 AM                SC.SocialObserver.Scraper.Service
 		-a----          5/2/2025  12:40 PM           5477 SC.SocialObserver.Scraper.sln
 
-- Para garantir que todas as dependências necessárias estão disponíveis, limpe o projeto e restaure as dependências, executando os 02 comandos seguintes:
+- Clean the solution and restore its dependencies.
 
 	    dotnet clean
 	    dotnet restore
 
-- Após a execução destas operações, bastará certificar-se de que a aplicação está possível de ser compilada sem erros. Para isso, execute o comando:
+- Build the solution.
 
 		dotnet build
 
-	O resultado deve exibir:
+	A successful build reports `Build succeeded.` and lists the number of warnings and errors.
 
 		Build succeeded.
 			0 Warning(s)
 			0 Error(s)
 
-- Após a execução destas operações, restará executar a aplicação. Após o início da execução, o mesmo já estará disponível no endereço determinado no arquivo **launchSettings.json**. Para iniciar a aplicação, navegue até a pasta que contém o projeto de serviço de API `{*.Service.csproj}`. Nesta pasta, execute a aplicação passando o nome do arquivo de projeto como parâmetro/argumento. Considerando que ainda "estamos" na pasta raiz do projeto, siga os comandos:
+- From the solution directory, run the service using the `HTTP DEV` profile.
 
-		cd src\SC.SocialObserver.Analytics.Service
-		dotnet run --project SC.SocialObserver.Analytics.Service.csproj
-		
-	Visite o endereço de execução da aplicação e certifique-se de que a mesma funciona como esperado:
-	https://localhost:5002/swagger/index.html
-	para encerrar a execução da aplicação, basta executar o comando `Ctrl+C` no prompt de comando usado.
+		cd "SC.SocialObserver.Scraper.Service"
+		dotnet run --project "SC.SocialObserver.Scraper.Service.csproj" --launch-profile "HTTP DEV"
+
+	Open Swagger at <https://localhost:5004/swagger/index.html> to confirm that the application is running.
+	Press `Ctrl+C` to stop the application.

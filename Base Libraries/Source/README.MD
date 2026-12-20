@@ -1,87 +1,87 @@
-# Social Observer - Biblioteca de Classes: SC.SocialObserver Base Libraries .NET
+# Social Observer - Class Library: SC.SocialObserver Base Libraries .NET
 
-![](https://github.com/relatorio-brasil/sc-socialobserver-auth-manager/blob/dev/SC.SocialObserver.AuthManager.Service/wwwroot/Image/01.png)
+![Social Observer](https://github.com/relatorio-brasil/sc-socialobserver-auth-manager/blob/dev/SC.SocialObserver.AuthManager.Service/wwwroot/Image/01.png)
 
-**Biblioteca de Classes de suporte àos sistemas de backend do SC.SocialObserver.**
+**Class libraries that support the SC.SocialObserver backend systems.**
 
-> Repositório destinado às classes de suporte aos projetos de backend do SC.SocialObserver.
-> **Atualizar este arquivo com instruções importantes à equipe de desenvolvimento.**
+> This repository contains shared classes for the SC.SocialObserver backend projects.
+> **Keep this file up to date with the instructions the development team needs.**
 
-# Requisitos técnicos do projeto
+# Technical requirements
 
-* .NET 8.0 LTS;
-* Seguir estilo de código proposto pela Microsoft;
-* Seguir padrões de arquitetura;
-* Manter documentação XML do código.
+* .NET 8.0 LTS.
+* Follow Microsoft's coding style.
+* Follow the project's architectural conventions.
+* Maintain XML documentation for the code.
 
-## Estrutura:
-1. Service;
-2. Application;
-3. Domain;
-4. Data.Internal;
-5. Data.External;
-6. Infrastructure.
+## Structure
+1. Service
+2. Application
+3. Domain
+4. Data.Internal
+5. Data.External
+6. Infrastructure
 
 ---
 ### Service
-> Projeto para suporte das camadas Service das APIs de backend do SC.SocialObserver.
+> Supports the Service layers of the SC.SocialObserver backend APIs.
 
-* **Extension**: _namespace_ para as classes de extensão e configuração dos comportamentos da APIs;
-* **Filter**: _namespace_ para as classes de filtro e configuração dos comportamentos de entrada e saída da APIs;
-* **Utils**: _namespace_ para as classes de utilitários comuns às APIs.
+* **Extension** contains extension classes that configure API behavior.
+* **Filter** contains filters for incoming requests and outgoing responses.
+* **Utils** contains utilities shared by the APIs.
 ---
 ### Application
-> Projeto para suporte das camadas Application das APIs de backend do SC.SocialObserver.
+> Supports the Application layers of the SC.SocialObserver backend APIs.
 
-* **Properties**: diretório para registro de recursos comuns às APIs;
-* **Model**: _namespace_ para as classes de modelo comuns às APIs;
-* **Settings**:  _namespace_ para as classes de configurações estáticas das APIs;
-* **Utils**: _namespace_ para as classes de utilitários comuns às APIs;
-* **Validator**: _namespace_ para as classes de validação comuns às APIs.
+* **Properties** contains resources shared by the APIs.
+* **Model** contains models shared by the APIs.
+* **Settings** contains classes for static API configuration.
+* **Utils** contains utilities shared by the APIs.
+* **Validator** contains validators shared by the APIs.
 ---
 ### Domain
-> Projeto para suporte das camadas Domain das APIs de backend do SC.SocialObserver.
+> Supports the Domain layers of the SC.SocialObserver backend APIs.
 
-* **Entity**: _namespace_ para as classes de entidades comuns às APIs;
-* **Enumerator**: _namespace_ para as classes de enumeradores comuns às APIs;
-* **Interface**: _namespace_ para as interfaces de _Domain_ comuns às APIs.
+* **Entity** contains entity classes shared by the APIs.
+* **Enumerator** contains enumerations shared by the APIs.
+* **Interface** contains domain interfaces shared by the APIs.
 ---
 ### Data.Internal
-> Projeto para suporte das camadas Data.Internal das APIs de backend do SC.SocialObserver.
+> Supports the Data.Internal layers of the SC.SocialObserver backend APIs.
 
-* **Properties**: diretório para registro de recursos comuns às APIs;
-* **Repository**: _namespace_ para as classes de Dados Internos comuns às APIs;
-* **Settings**: _namespace_ para as classes de configurações estáticas das APIs.
+* **Properties** contains resources shared by the APIs.
+* **Repository** contains internal data access classes shared by the APIs.
+* **Settings** contains classes for static API configuration.
 ---
 ### Data.External
-> Projeto para suporte das camadas Data.External das APIs de backend do SC.SocialObserver.
+> Supports the Data.External layers of the SC.SocialObserver backend APIs.
 
-* **Client**: _namespace_ para as classes de _HTTP Client_ comuns às APIs.
+* **Client** contains HTTP client classes shared by the APIs.
 ---
 ### Infrastructure
-> Projeto para suporte das camadas Infrastructure das APIs de backend do SC.SocialObserver.
+> Supports the Infrastructure layers of the SC.SocialObserver backend APIs.
 
-* **Common**: _namespace_ para classes de infrastrutura comuns a todas as camadas das APIs;
-* **Initialization**: _namespace_ para classes de infrastrutura de inicialização de processos das APIs;
-* **IoC**: _namespace_ para classes de infrastrutura de registro de inversão de controle das APIs.
+* **Common** contains infrastructure classes shared across API layers.
+* **Initialization** contains classes that initialize processes used by the APIs.
+* **IoC** contains classes that register API dependencies using inversion of control.
 
 
-## Ambiente local e compilação
+## Local setup and build
 
- 1. **Compilação local**
+ 1. **Building locally**
 
-	>As instruções dadas são válidas para:
-	> - Windows PowerShell;
-	> - Developer PowerShell  for VS 2022 (dentro ou fora da IDE do VS 2022), e
-	> - Windows Command Prompt,
+	> Run the commands in order in one of these shells.
+	> - Windows PowerShell
+	> - Developer PowerShell for Visual Studio 2022, inside or outside the IDE
+	> - Windows Command Prompt
 	> 
-	>e devem ser executas na ordem dada.
+	> Follow the order shown below.
 
-- Dentro do prompt de comando escolhido, execute o comando seguinte para verificar se o runtime do .NET está disponível:
+- Run `dotnet --info` to confirm that the .NET SDK is installed.
 
 		dotnet --info
 		
-	O resultado do comando deve iniciar com informações similares a:
+	The output includes the installed SDK version and runtime information.
 
 		.NET SDK:
 			Version:           9.0.201
@@ -104,12 +104,12 @@
 		.NET SDKs installed:
 			9.0.201 [C:\Program Files\dotnet\sdk]
   
-- Dentro do prompt de comando escolhido, navegue até a pasta raiz do projeto, onde se localiza o arquivo de solução do mesmo `*.sln`. Após navegar, liste os itens presentes no diretório e verifique se está no local correto antes de continuar:
+- Open the directory that contains the `.sln` file and list its contents to confirm you are in the right place.
 
-		cd {diretório raiz do projeto}
+		cd "{solution directory}"
 		dir
 	
-	O resultado da listagem (comando: `dir`) deverá exibir algo como:
+	Example directory listing
 
 		Mode                 LastWriteTime         Length Name
 		----                 -------------         ------ ----
@@ -124,16 +124,16 @@
 		-a----          5/2/2025   9:22 AM           5585 SC.SocialObserver.BaseLibraries.sln
 		-a----          5/7/2025   6:56 PM           5051 README.MD
 
-- Para garantir que todas as dependências necessárias estão disponíveis, limpe o projeto e restaure as dependências, executando os 02 comandos seguintes:
+- Clean the solution and restore its dependencies.
 
 	    dotnet clean
 	    dotnet restore
 
-- Após a execução destas operações, bastará certificar-se de que a aplicação está possível de ser compilada sem erros. Para isso, execute o comando:
+- Build the solution.
 
 		dotnet build
 
-	O resultado deve exibir:
+	A successful build reports `Build succeeded.` and lists the number of warnings and errors.
 
 		Build succeeded.
 			0 Warning(s)

@@ -23,7 +23,7 @@
 2. **[Scraper](Scraper/Source/README.md)** — Finds actors and runs in Apify, then imports and stores Instagram profile and post datasets.
 3. **[Analytics](Analytics/Source/README.MD)** — Imports data from Scraper, groups it by reporting interval, and calculates Instagram indexes.
 4. **[Dashboard](Dashboard/Source/README.MD)** — Imports processed Instagram indexes for a date and exposes the stored results through a reporting API.
-5. **[Scheduler](Scheduler/Source/SC.SocialObserver.Scheduler/SC.SocialObserver.Scheduler.sln)** — Signs in through Auth Manager and runs the Scraper and Analytics processes on a schedule.
+5. **[Scheduler](Scheduler/Source/README.md)** — Signs in through Auth Manager and runs the Scraper and Analytics processes on a schedule.
 6. **[Base Libraries](Base%20Libraries/Source/README.MD)** — Provides shared entities, validators, HTTP clients, repositories, and infrastructure for configuring APIs and initializing databases.
 
 ## Processing flow

@@ -1,37 +1,37 @@
-# Social Observer - Sistema Web: SC.SocialObserver Auth Manager .NET API
+# Social Observer - Web System: SC.SocialObserver Auth Manager .NET API
 
-![](https://github.com/relatorio-brasil/sc-socialobserver-auth-manager/blob/dev/SC.SocialObserver.AuthManager.Service/wwwroot/Image/01.png)
+![Social Observer](https://github.com/relatorio-brasil/sc-socialobserver-auth-manager/blob/dev/SC.SocialObserver.AuthManager.Service/wwwroot/Image/01.png)
 
-**Serviço Web (API) de ferramentas gestão de usuários e de acesso .NET API.**
+**Web API for user and access management.**
 
-> Repositório destinado aos serviços .NET de gestão de usuários, aplicações, clientes e acesso.
-> **Atualizar este arquivo com instruções importantes à equipe de desenvolvimento.**
+> This repository contains .NET services for managing users, applications, clients, and access.
+> **Keep this file up to date with the instructions the development team needs.**
 
-# Requisitos técnicos do projeto
+# Technical requirements
 
-* .NET 8.0 LTS;
-* Seguir estilo de código proposto pela Microsoft;
-* Seguir padrões de arquitetura;
-* Manter documentação XML do código.
+* .NET 8.0 LTS.
+* Follow Microsoft's coding style.
+* Follow the project's architectural conventions.
+* Maintain XML documentation for the code.
 
-## Autenticação
-A autenticação de cada aplicação será realizada pela associação das informações: **Token de Acesso, Políticas de Autenticação e Autorização e Chaves de Assinatura**.
-Para autenticar-se na aplicação SC.SocialObserver Auth Manager com Políticas de Autenticação e Autorização Configuradas, assim como as Chaves de Assinatura, é necessário obter o Token de Acesso no próprio sistema **SC.SocialObserver Auth Manager**.
+## Authentication
+The APIs use signed access tokens to authenticate requests and authorization policies to control access.
+Obtain an access token from **SC.SocialObserver Auth Manager** before calling its protected endpoints.
 
-### Obtenção do Token de Autenticação:
-> No presente momento, o sistema de autenticação SC.SocialObserver Auth Manager ainda não está em ambientes de Desenvolvimento, Homologação e/ou Produção. Portanto, deve ser executado localmente para permitir a obtenção do Token de Acesso.
+### Getting an access token
+> For local development, start SC.SocialObserver Auth Manager and send the following request to obtain an access token.
 
-* Local: http://localhost:5001/API/v1.0/User/Account/Login
-* Método: POST;
-* Header: Content-Type: application/json;
-* Body: 
+* URL is `http://localhost:5001/API/v1.0/User/Account/Login`.
+* Method is `POST`.
+* Header is `Content-Type: application/json`.
+* Request body
 ```
 {
    "UserName":"{username}",
    "Password":""
 }
 ```
-* Response:
+* Example response
 ```
 {
    "AccessToken": "",
@@ -39,11 +39,11 @@ Para autenticar-se na aplicação SC.SocialObserver Auth Manager com Políticas 
 }
 ```
 
-## Configurações estáticas de ambientes
-Diversas configurações estáticas são necessárias para o funcionamento correto da aplicação. Entre estas, estão: Autenticação e Autorização, Banco de Dados, CORS, Culture e Swagger.
+## Environment settings
+The application requires settings for authentication and authorization, the database, CORS, supported locales, and Swagger.
 
-### Configurações de segurança para o token JWT (JWKS)
-O arquivo de configuração appsettings.{*environment*}.json deve conter, dentro do objeto *BaseAuthSettings*, o objeto:
+### JWT signing settings (JWKS)
+Add this object to `BaseAuthSettings` in `appsettings.{environment}.json`.
 ```
 {
   "JwksSettings": {
@@ -56,8 +56,8 @@ O arquivo de configuração appsettings.{*environment*}.json deve conter, dentro
   }
 }
 ```
-### Configurações de segurança para as Políticas de Autorização
-Visto que o controle completo dos perfis de autorização ainda não está em operação atualmente, as aplicações contam com todos os perfis que já foram apresentados/usados em algum momento. Portanto, o arquivo de configuração appsettings.{*environment*}.json deve conter, dentro do objeto *BaseAuthSettings*, o objeto
+### Authorization policy settings
+The application defines the authorization profiles it uses in its configuration. Add this object to `BaseAuthSettings` in `appsettings.{environment}.json`.
 ```
 {
   "AuthorizationPolicySettings": {
@@ -200,8 +200,8 @@ Visto que o controle completo dos perfis de autorização ainda não está em op
   }
 }
 ```
-### Configurações de validação para a Autenticação dos tokens JWT
-O objecto *BaseAuthSettings* deve conter o objeto:
+### JWT validation settings
+Add this object to `BaseAuthSettings`.
 ```
 {
 	"JwtAuthenticationSettings": {
@@ -218,8 +218,8 @@ O objecto *BaseAuthSettings* deve conter o objeto:
 	}
 }
 ```
-### Configurações de Cross-Origin Resource Sharing - CORS
-A configuração de CORS foi montada como provisionamento futuro. Ou seja, não é enforçada mas está disponível. Para que seja disponibilizada em código, o arquivo appsettings.{*environment*}.json deve conter o objeto:
+### Cross-origin resource sharing (CORS) settings
+Add this object to `appsettings.{environment}.json` to configure CORS.
 ```
 {
     "BaseCorsPolicySettings": {
@@ -230,15 +230,15 @@ A configuração de CORS foi montada como provisionamento futuro. Ou seja, não 
   }
 }
 ```
-### Configurações de bancos de dados
-As configurações de bancos de dados ainda são locais, visto que os ambientes de Desenvolvimento, Homologação e/ou Produção ainda não estão disponíveis. A configuração suporta bancos MySQL e MSSQL Server. Para aplicá-las, o campo *DatabaseType* pode ser alterado de 0 (MySQL) para 1 (MSSQL). O arquivo appsettings.{*environment*}.json deve conter o objeto:
+### Database settings
+For local development, set `DatabaseType` to `0` for MySQL or MariaDB, or `1` for SQL Server. Add this object to `appsettings.{environment}.json`.
 ```
 {
 	"BaseContextSettings": {
 		"ConnectionStrings": [
 			{
-				"ConnectionStringMySQL": "server=127.0.0.1;port=3306;database=dbSCSocialObserverUsers_Development;uid={seu_usuário};password=",
-				"ConnectionStringSQLServer": "Data Source={sua_instância}; Initial Catalog=dbSCSocialObserverUsers_Development; Integrated Security=False; User Id={seu_usuário}; Password=; TrustServerCertificate=true",
+				"ConnectionStringMySQL": "server=127.0.0.1;port=3306;database=dbSCSocialObserverUsers_Development;uid={your_username};password=",
+				"ConnectionStringSQLServer": "Data Source={your_instance}; Initial Catalog=dbSCSocialObserverUsers_Development; Integrated Security=False; User Id={your_username}; Password=; TrustServerCertificate=true",
 				"ContextName": "SCSocialObserverAuthManagerContext",
 				"DatabaseType": 0
 			}
@@ -246,8 +246,8 @@ As configurações de bancos de dados ainda são locais, visto que os ambientes 
 	}
 }
 ```
-### Configurações de cultura
-As configurações de cultura estabelecem quais as culturas suportadas pelos controladores da API. O arquivo appsettings.{*environment*}.json deve conter o objeto:
+### Locale settings
+These settings define which locales the API controllers support. Add this object to `appsettings.{environment}.json`.
 ```
 {
 	"BaseControllersSettings": {
@@ -258,8 +258,8 @@ As configurações de cultura estabelecem quais as culturas suportadas pelos con
 	}
 }
 ```
-### Configurações de Swagger
-O arquivo appsettings.{*environment*}.json deve conter o objeto:
+### Swagger settings
+Add this object to `appsettings.{environment}.json`.
 ```
 {
 	"BaseSwaggerSettings": {
@@ -282,7 +282,7 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 	}
 }
 ```
-### Configurações de usuário base:
+### Default user settings
 ```
 {
 	"BaseUsersSettings": {
@@ -303,45 +303,45 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 }
 ```
 
-## Funcionalidades
+## Features
 
 1. **Admin - Applications**:
-> * <u>POST - /API/v1.0/Admin/Application</u>: _criação de uma Aplicação;_
-> * <u>GET - /API/v1.0/Admin/Application</u>: _listagem de Aplicações;_
-> * <u>PUT - /API/v1.0/Admin/Application</u>: _edição de uma Aplicação;_
-> * <u>GET - /API/v1.0/Admin/Application/{id}</u>: _obtenção de uma Aplicação;_
-> * <u>DELETE - /API/v1.0/Admin/Application/{id}</u>: _exclusão de uma Aplicação._
+> * <u>POST - /API/v1.0/Admin/Application</u>: _creates an application._
+> * <u>GET - /API/v1.0/Admin/Application</u>: _lists applications._
+> * <u>PUT - /API/v1.0/Admin/Application</u>: _updates an application._
+> * <u>GET - /API/v1.0/Admin/Application/{id}</u>: _gets an application._
+> * <u>DELETE - /API/v1.0/Admin/Application/{id}</u>: _deletes an application._
 
 2. **Admin - Clients**:
-> * <u>POST - /API/v1.0/Admin/Client</u>: _criação de um Cliente;_
-> * <u>GET - /API/v1.0/Admin/Client</u>: _listagem de Clientes;_
-> * <u>PUT - /API/v1.0/Admin/Client</u>: _edição de um Cliente;_
-> * <u>GET - /API/v1.0/Admin/Client/{id}</u>: _obtenção de um Cliente;_
-> * <u>DELETE - /API/v1.0/Admin/Client/{id}</u>: _exclusão de um Cliente._
+> * <u>POST - /API/v1.0/Admin/Client</u>: _creates a client._
+> * <u>GET - /API/v1.0/Admin/Client</u>: _lists clients._
+> * <u>PUT - /API/v1.0/Admin/Client</u>: _updates a client._
+> * <u>GET - /API/v1.0/Admin/Client/{id}</u>: _gets a client._
+> * <u>DELETE - /API/v1.0/Admin/Client/{id}</u>: _deletes a client._
 
 3. **Admin - Users**:
-> * <u>POST - /API/v1.0/Admin/User</u>: _criação de um Usuário;_
-> * <u>GET - /API/v1.0/Admin/User</u>: _listagem de Usuário;_
-> * <u>PUT - /API/v1.0/Admin/User</u>: _edição de um Usuário;_
-> * <u>GET - /API/v1.0/Admin/User/{id}</u>: _obtenção de um Usuário;_
-> * <u>DELETE - /API/v1.0/Admin/User/{id}</u>: _exclusão de um Usuário._
+> * <u>POST - /API/v1.0/Admin/User</u>: _creates a user._
+> * <u>GET - /API/v1.0/Admin/User</u>: _lists users._
+> * <u>PUT - /API/v1.0/Admin/User</u>: _updates a user._
+> * <u>GET - /API/v1.0/Admin/User/{id}</u>: _gets a user._
+> * <u>DELETE - /API/v1.0/Admin/User/{id}</u>: _deletes a user._
 
 4. **User - Account**:
-> * <u>POST - /API/v1.0/User/Account/Login</u>: _obtenção do Token de Autenticação - Login._
+> * <u>POST - /API/v1.0/User/Account/Login</u>: _signs in and returns an access token._
 
-## Estrutura de dados - MySQL Maria DB
+## Data structure - MySQL and MariaDB
 
 1.	**Applications**
 
-    |Nome|Anulável|Tipo|Precisão|Chave|
+    |Name|Nullable|Type|Precision|Key|
     |--|--|--|--|--|
-    |Id|	Não|	varchar(36)|	-|	PRI|
-    |ClientId|	Não|	varchar(36)|	-|	MUL|
-    |Name|	Não|	varchar(150)|	-|	MUL|
-    |Status|	Não|	int(11)|	10|	-|
-    |Created|	Não|	datetime(6)|	-|	-|
-    |Modified|	Sim|	datetime(6)|	-|	-|
-    |Removed|	Sim|	datetime(6)|	-|	-|
+    |Id|	No|	varchar(36)|	-|	PRI|
+    |ClientId|	No|	varchar(36)|	-|	MUL|
+    |Name|	No|	varchar(150)|	-|	MUL|
+    |Status|	No|	int(11)|	10|	-|
+    |Created|	No|	datetime(6)|	-|	-|
+    |Modified|	Yes|	datetime(6)|	-|	-|
+    |Removed|	Yes|	datetime(6)|	-|	-|
     ```mermaid
     graph LR
     A(Applications) === FK_ClientId  ==> B(Clients)
@@ -350,45 +350,45 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 
 2. **Clients**
 
-    |Nome|Anulável|Tipo|Precisão|Chave|
+    |Name|Nullable|Type|Precision|Key|
     |--|--|--|--|--|
-    |Id|	Não|	varchar(36)|	-|	PRI|
-    |Name|	Não|	varchar(150)|	-|	UNI|
-    |Status|	Não|	int(11)|	10|	-|
-    |Created|	Não|	datetime(6)|	-|	-|
-    |Modified|	Sim|	datetime(6)|	-|	-|
-    |Removed|	Sim|	datetime(6)|	-|	-|
+    |Id|	No|	varchar(36)|	-|	PRI|
+    |Name|	No|	varchar(150)|	-|	UNI|
+    |Status|	No|	int(11)|	10|	-|
+    |Created|	No|	datetime(6)|	-|	-|
+    |Modified|	Yes|	datetime(6)|	-|	-|
+    |Removed|	Yes|	datetime(6)|	-|	-|
 
 ---
 
 3. **Roles**
 
-    |Nome|Anulável|Tipo|Precisão|Chave|
+    |Name|Nullable|Type|Precision|Key|
     |--|--|--|--|--|
-    |Id|	Não|	varchar(36)|	-|	PRI|
-    |Description|	Não|	varchar(500)|	-|	-|
-    |Name|	Não|	varchar(100)|	-|	-|
-    |NormalizedName|	Não|	varchar(100)|	-|	UNI|
-    |ConcurrencyStamp|	Não|	varchar(500)|	-|	-|
-    |Status|	Não|	int(11)|	10|	-|
-    |Created|	Não|	datetime(6)|	-|	-|
-    |Modified|	Sim|	datetime(6)|	-|	-|
-    |Removed|	Sim|	datetime(6)|	-|	-|
+    |Id|	No|	varchar(36)|	-|	PRI|
+    |Description|	No|	varchar(500)|	-|	-|
+    |Name|	No|	varchar(100)|	-|	-|
+    |NormalizedName|	No|	varchar(100)|	-|	UNI|
+    |ConcurrencyStamp|	No|	varchar(500)|	-|	-|
+    |Status|	No|	int(11)|	10|	-|
+    |Created|	No|	datetime(6)|	-|	-|
+    |Modified|	Yes|	datetime(6)|	-|	-|
+    |Removed|	Yes|	datetime(6)|	-|	-|
     
 ---
 
 4. **RolesClaims**
 
-    |Nome|Anulável|Tipo|Precisão|Chave|
+    |Name|Nullable|Type|Precision|Key|
     |--|--|--|--|--|
-    |Id|	Não|	varchar(36)|	-|	PRI|
-    |RoleId|	Não|	varchar(36)|	-|	MUL|
-    |ClaimType|	Não|	varchar(50)|	-|	-|
-    |ClaimValue|	Não|	varchar(300)|	-|	-|
-    |Status|	Não|	int(11)|	10|	-|
-    |Created|	Não|	datetime(6)|	-|	-|
-    |Modified|	Sim|	datetime(6)|	-|	-|
-    |Removed|	Sim|	datetime(6)|	-|	-|
+    |Id|	No|	varchar(36)|	-|	PRI|
+    |RoleId|	No|	varchar(36)|	-|	MUL|
+    |ClaimType|	No|	varchar(50)|	-|	-|
+    |ClaimValue|	No|	varchar(300)|	-|	-|
+    |Status|	No|	int(11)|	10|	-|
+    |Created|	No|	datetime(6)|	-|	-|
+    |Modified|	Yes|	datetime(6)|	-|	-|
+    |Removed|	Yes|	datetime(6)|	-|	-|
     ```mermaid
     graph LR
     A(RolesClaims) === FK_RoleId  ==> B(Roles)
@@ -398,44 +398,44 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 
 5. **Users**
 
-    |Nome|Anulável|Tipo|Precisão|Chave|
+    |Name|Nullable|Type|Precision|Key|
     |--|--|--|--|--|
-    |Id|	Não|	varchar(36)|	-|	PRI|
-    |UserName|	Não|	varchar(200)|	-|	-|
-    |DisplayName|	Não|	varchar(50)|	-|	-|
-    |Status|	Não|	int(11)|	10|	-|
-    |ApplicationId|	Não|	varchar(36)|	-|	MUL|
-    |Created|	Não|	datetime(6)|	-|	-|
-    |Modified|	Sim|	datetime(6)|	-|	-|
-    |Removed|	Sim|	datetime(6)|	-|	-|
-    |NormalizedUserName|	Sim|	varchar(256)|	-|	UNI|
-    |Email|	Sim|	varchar(256)|	-|	-|
-    |NormalizedEmail|	Sim|	varchar(256)|	-|	UNI|
-    |EmailConfirmed|	Não|	tinyint(1)|	3|	-|
-    |PasswordHash|	Sim|	longtext|	-|	-|
-    |SecurityStamp|	Sim|	longtext|	-|	-|
-    |ConcurrencyStamp|	Sim|	longtext|	-|	-|
-    |PhoneNumber|	Sim|	longtext|	-|	-|
-    |PhoneNumberConfirmed|	Não|	tinyint(1)|	3|	-|
-    |TwoFactorEnabled|	Não|	tinyint(1)|	3|	-|
-    |LockoutEnd|	Sim|	datetime(6)|	-|	-|
-    |LockoutEnabled|	Não|	tinyint(1)|	3|	-|
-    |AccessFailedCount|	Não|	int(11)|	10|	-|
+    |Id|	No|	varchar(36)|	-|	PRI|
+    |UserName|	No|	varchar(200)|	-|	-|
+    |DisplayName|	No|	varchar(50)|	-|	-|
+    |Status|	No|	int(11)|	10|	-|
+    |ApplicationId|	No|	varchar(36)|	-|	MUL|
+    |Created|	No|	datetime(6)|	-|	-|
+    |Modified|	Yes|	datetime(6)|	-|	-|
+    |Removed|	Yes|	datetime(6)|	-|	-|
+    |NormalizedUserName|	Yes|	varchar(256)|	-|	UNI|
+    |Email|	Yes|	varchar(256)|	-|	-|
+    |NormalizedEmail|	Yes|	varchar(256)|	-|	UNI|
+    |EmailConfirmed|	No|	tinyint(1)|	3|	-|
+    |PasswordHash|	Yes|	longtext|	-|	-|
+    |SecurityStamp|	Yes|	longtext|	-|	-|
+    |ConcurrencyStamp|	Yes|	longtext|	-|	-|
+    |PhoneNumber|	Yes|	longtext|	-|	-|
+    |PhoneNumberConfirmed|	No|	tinyint(1)|	3|	-|
+    |TwoFactorEnabled|	No|	tinyint(1)|	3|	-|
+    |LockoutEnd|	Yes|	datetime(6)|	-|	-|
+    |LockoutEnabled|	No|	tinyint(1)|	3|	-|
+    |AccessFailedCount|	No|	int(11)|	10|	-|
 
 ---
 
 6. **UsersClaims**
 
-    |Nome|Anulável|Tipo|Precisão|Chave|
+    |Name|Nullable|Type|Precision|Key|
     |--|--|--|--|--|
-    |Id|	Não|	varchar(36)|	-|	PRI|
-    |UserId|	Não|	varchar(36)|	-|	MUL|
-    |ClaimType|	Não|	varchar(50)|	-|	-|
-    |ClaimValue|	Não|	varchar(300)|	-|	-|
-    |Status|	Não|	int(11)|	10|	-|
-    |Created|	Não|	datetime(6)|	-|	-|
-    |Modified|	Sim|	datetime(6)|	-|	-|
-    |Removed|	Sim|	datetime(6)|	-|	-|
+    |Id|	No|	varchar(36)|	-|	PRI|
+    |UserId|	No|	varchar(36)|	-|	MUL|
+    |ClaimType|	No|	varchar(50)|	-|	-|
+    |ClaimValue|	No|	varchar(300)|	-|	-|
+    |Status|	No|	int(11)|	10|	-|
+    |Created|	No|	datetime(6)|	-|	-|
+    |Modified|	Yes|	datetime(6)|	-|	-|
+    |Removed|	Yes|	datetime(6)|	-|	-|
     ```mermaid
     graph LR
     A(UsersClaims) === FK_UserId  ==> B(Users)
@@ -445,14 +445,14 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 
 7. **UsersLogins**
 
-    |Nome|Anulável|Tipo|Precisão|Chave|
+    |Name|Nullable|Type|Precision|Key|
     |--|--|--|--|--|
-    |Id|	Não|	varchar(36)|	-|	PRI|
-    |UserId|	Não|	varchar(36)|	-|	MUL|
-    |LoginProvider|	Não|	varchar(500)|	-|	-|
-    |ProviderKey|	Não|	varchar(500)|	-|	-|
-    |ProviderDisplayName|	Não|	varchar(500)|	-|	-|
-    |Created|	Não|	datetime(6)|	-|	-|
+    |Id|	No|	varchar(36)|	-|	PRI|
+    |UserId|	No|	varchar(36)|	-|	MUL|
+    |LoginProvider|	No|	varchar(500)|	-|	-|
+    |ProviderKey|	No|	varchar(500)|	-|	-|
+    |ProviderDisplayName|	No|	varchar(500)|	-|	-|
+    |Created|	No|	datetime(6)|	-|	-|
     ```mermaid
     graph LR
     A(UsersLogins) === FK_UserId  ==> B(Users)
@@ -462,15 +462,15 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 
 8. **UsersRoles**
 
-    |Nome|Anulável|Tipo|Precisão|Chave|
+    |Name|Nullable|Type|Precision|Key|
     |--|--|--|--|--|
-    |Id|	Não|	varchar(36)|	-|	PRI|
-    |UserId|	Não|	varchar(36)|	-|	MUL|
-    |RoleId|	Não|	varchar(36)|	-|	MUL|
-    |Status|	Não|	int(11)|	10|	-|
-    |Created|	Não|	datetime(6)|	-|	-|
-    |Modified|	Sim|	datetime(6)|	-|	-|
-    |Removed|	Sim|	datetime(6)|	-|	-|
+    |Id|	No|	varchar(36)|	-|	PRI|
+    |UserId|	No|	varchar(36)|	-|	MUL|
+    |RoleId|	No|	varchar(36)|	-|	MUL|
+    |Status|	No|	int(11)|	10|	-|
+    |Created|	No|	datetime(6)|	-|	-|
+    |Modified|	Yes|	datetime(6)|	-|	-|
+    |Removed|	Yes|	datetime(6)|	-|	-|
     ```mermaid
     graph LR
     A(UsersRoles) === FK_UserId  ==> B(Users)
@@ -481,15 +481,15 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 
 9. **UsersTokens**
 
-    |Nome|Anulável|Tipo|Precisão|Chave|
+    |Name|Nullable|Type|Precision|Key|
     |--|--|--|--|--|
-    |Id|	Não|	varchar(36)|	-|	UNI|
-    |UserId|	Não|	varchar(36)|	-|	PRI|
-    |LoginProvider|	Não|	varchar(500)|	-|	-|
-    |Name|	Não|	varchar(500)|	-|	-|
-    |Value|	Não|	varchar(500)|	-|	-|
-    |Status|	Não|	int(11)|	10|	-|
-    |Created|	Não|	datetime(6)|	-|	PRI|
+    |Id|	No|	varchar(36)|	-|	UNI|
+    |UserId|	No|	varchar(36)|	-|	PRI|
+    |LoginProvider|	No|	varchar(500)|	-|	-|
+    |Name|	No|	varchar(500)|	-|	-|
+    |Value|	No|	varchar(500)|	-|	-|
+    |Status|	No|	int(11)|	10|	-|
+    |Created|	No|	datetime(6)|	-|	PRI|
     ```mermaid
     graph LR
     A(UsersTokens) === FK_UserId  ==> B(Users)
@@ -497,47 +497,31 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 
 ---
 
-## Ambiente local e execução
+## Local setup and execution
 
- 1. **Requisitos**
+ 1. **Requirements**
 
- - Banco de dados - My SQL Maria DB v. 10.5.9 (pode ser obtido no link [Download Maria DB](https://mariadb.org/download/?t=mariadb&p=mariadb&r=11.3.0)), e
- - Runtime do .NET Core 8.0 instalado (pode ser obtido no link [Download do .NET](https://dotnet.microsoft.com/en-us/download/dotnet)).
+ - MariaDB 10.5.9, available from the [MariaDB download page](https://mariadb.org/download/?t=mariadb&p=mariadb&r=11.3.0).
+ - .NET 8.0 SDK, available from the [.NET download page](https://dotnet.microsoft.com/en-us/download/dotnet).
 
- 2. **Configurações locais**
+ 2. **Local settings**
 
-	> No presente momento da aplicação, a única configuração local a ser
-	> feita é a de conexão com o banco de dados local.
-	
- - Navegue até o arquivo **appsettings.json**, abra-o com algum editor de texto e altere a propriedade **ContextSettings.ConnectionStrings[0].ConnectionString**, preenchendo seu valor com as suas credenciais locais de conexão ao seu banco de dados:
-	```
-	{
-		"BaseContextSettings": {
-			"ConnectionStrings": [
-				{
-				"ConnectionStringMySQL": "server=127.0.0.1;port=3306;database=dbSCSocialObserverScraper_Development;uid={seu_usuário};password=",
-				"ConnectionStringSQLServer": "Data Source={sua_instância}; Initial Catalog=dbSCSocialObserverScraper_Development; Integrated Security=False; User Id={seu_usuário}; Password=; TrustServerCertificate=true",
-				"ContextName": "SCSocialObserverScraperContext",
-				"DatabaseType": 0
-				}
-			]
-		}
-	}
-	```
- 3. **Execução local**
+ - Set `BaseContextSettings__ConnectionStrings__0__ConnectionStringMySQL` in the service process to the connection string for `dbSCSocialObserverUsers_Development`. See the [repository setup instructions](../../README.md#local-passwords-secrets-and-settings) for the connection string, JWT keys, and any other credentials this service requires.
 
-	>As instruções dadas são válidas para:
-	> - Windows PowerShell;
-	> - Developer PowerShell  for VS 2022 (dentro ou fora da IDE do VS 2022), e
-	> - Windows Command Prompt,
+ 3. **Running locally**
+
+	> Run the commands in order in one of these shells.
+	> - Windows PowerShell
+	> - Developer PowerShell for Visual Studio 2022, inside or outside the IDE
+	> - Windows Command Prompt
 	> 
-	>e devem ser executas na ordem dada.
+	> Follow the order shown below.
 
-- Dentro do prompt de comando escolhido, execute o comando seguinte para verificar se o runtime do .NET está disponível:
+- Run `dotnet --info` to confirm that the .NET SDK is installed.
 
 		dotnet --info
 		
-	O resultado do comando deve iniciar com informações similares a:
+	The output includes the installed SDK version and runtime information.
 
 		.NET SDK:
 			Version:           9.0.201
@@ -560,12 +544,12 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 		.NET SDKs installed:
 			9.0.201 [C:\Program Files\dotnet\sdk]
   
-- Dentro do prompt de comando escolhido, navegue até a pasta raiz do projeto, onde se localiza o arquivo de solução do mesmo `*.sln`. Após navegar, liste os itens presentes no diretório e verifique se está no local correto antes de continuar:
+- Open the directory that contains the `.sln` file and list its contents to confirm you are in the right place.
 
-		cd {diretório raiz do projeto}
+		cd "{solution directory}"
 		dir
 	
-	O resultado da listagem (comando: `dir`) deverá exibir algo como:
+	Example directory listing
 
 		Mode                 LastWriteTime         Length Name
 		----                 -------------         ------ ----
@@ -579,26 +563,25 @@ O arquivo appsettings.{*environment*}.json deve conter o objeto:
 		-a----         4/16/2025   4:45 PM            653 .gitignore
 		-a----         4/17/2025  10:05 AM           4702 SC.SocialObserver.AuthManager.sln
 
-- Para garantir que todas as dependências necessárias estão disponíveis, limpe o projeto e restaure as dependências, executando os 02 comandos seguintes:
+- Clean the solution and restore its dependencies.
 
 	    dotnet clean
 	    dotnet restore
 
-- Após a execução destas operações, bastará certificar-se de que a aplicação está possível de ser compilada sem erros. Para isso, execute o comando:
+- Build the solution.
 
 		dotnet build
 
-	O resultado deve exibir:
+	A successful build reports `Build succeeded.` and lists the number of warnings and errors.
 
 		Build succeeded.
 			0 Warning(s)
 			0 Error(s)
 
-- Após a execução destas operações, restará executar a aplicação. Após o início da execução, o mesmo já estará disponível no endereço determinado no arquivo **launchSettings.json**. Para iniciar a aplicação, navegue até a pasta que contém o projeto de serviço de API `{*.Service.csproj}`. Nesta pasta, execute a aplicação passando o nome do arquivo de projeto como parâmetro/argumento. Considerando que ainda "estamos" na pasta raiz do projeto, siga os comandos:
+- From the solution directory, run the service using the `HTTP DEV` profile.
 
-		cd src\SC.SocialObserver.Analytics.Service
-		dotnet run --project SC.SocialObserver.Analytics.Service.csproj
-		
-	Visite o endereço de execução da aplicação e certifique-se de que a mesma funciona como esperado:
-	https://localhost:5002/swagger/index.html
-	para encerrar a execução da aplicação, basta executar o comando `Ctrl+C` no prompt de comando usado.
+		cd "SC.SocialObserver.AuthManager.Service"
+		dotnet run --project "SC.SocialObserver.AuthManager.Service.csproj" --launch-profile "HTTP DEV"
+
+	Open Swagger at <https://localhost:5002/swagger/index.html> to confirm that the application is running.
+	Press `Ctrl+C` to stop the application.
