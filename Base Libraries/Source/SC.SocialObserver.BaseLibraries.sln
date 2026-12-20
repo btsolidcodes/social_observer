@@ -1,0 +1,79 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35828.75
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SC.SocialObserver.BaseLibraries.Service", "SC.SocialObserver.BaseLibraries.Service\SC.SocialObserver.BaseLibraries.Service.csproj", "{A0979E6B-E845-4419-8AA7-36D2630705FC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "1. Service", "1. Service", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2. Application", "2. Application", "{A10E037B-C155-400E-9C8B-C87D1AC51281}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3. Domain", "3. Domain", "{B15B79DF-24E6-4583-A25F-54E093C7436C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "4. Data", "4. Data", "{AD96D7C8-7A45-4749-A6C5-11F5069DA5F1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "5. Infrastructure", "5. Infrastructure", "{0877EE84-1489-4446-AAF0-78CA277034EB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SC.SocialObserver.BaseLibraries.Application", "SC.SocialObserver.BaseLibraries.Application\SC.SocialObserver.BaseLibraries.Application.csproj", "{D715A5C9-DDE9-4A97-B7D2-255B1F91314F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SC.SocialObserver.BaseLibraries.Domain", "SC.SocialObserver.BaseLibraries.Domain\SC.SocialObserver.BaseLibraries.Domain.csproj", "{0AD79A18-ED8E-4CCF-BAD8-A369ED8C1415}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "4.1. Internal", "4.1. Internal", "{26F9DC5D-01FB-4A74-9099-C455B32A0502}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "4.2. External", "4.2. External", "{FE200039-20AB-4076-B633-0A1348809DEB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SC.SocialObserver.BaseLibraries.Data.Internal", "SC.SocialObserver.BaseLibraries.Data.Internal\SC.SocialObserver.BaseLibraries.Data.Internal.csproj", "{7D6B5454-A697-418E-8EBA-A5A5782C0378}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SC.SocialObserver.BaseLibraries.Data.External", "SC.SocialObserver.BaseLibraries.Data.External\SC.SocialObserver.BaseLibraries.Data.External.csproj", "{729F3ECC-9139-4592-89E0-32C2DFFF452A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SC.SocialObserver.BaseLibraries.Infrastructure", "SC.SocialObserver.BaseLibraries.Infrastructure\SC.SocialObserver.BaseLibraries.Infrastructure.csproj", "{409C3DF6-F8FD-4A04-9759-6153AF31053C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A0979E6B-E845-4419-8AA7-36D2630705FC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A0979E6B-E845-4419-8AA7-36D2630705FC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A0979E6B-E845-4419-8AA7-36D2630705FC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A0979E6B-E845-4419-8AA7-36D2630705FC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D715A5C9-DDE9-4A97-B7D2-255B1F91314F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D715A5C9-DDE9-4A97-B7D2-255B1F91314F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D715A5C9-DDE9-4A97-B7D2-255B1F91314F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D715A5C9-DDE9-4A97-B7D2-255B1F91314F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0AD79A18-ED8E-4CCF-BAD8-A369ED8C1415}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0AD79A18-ED8E-4CCF-BAD8-A369ED8C1415}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0AD79A18-ED8E-4CCF-BAD8-A369ED8C1415}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0AD79A18-ED8E-4CCF-BAD8-A369ED8C1415}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7D6B5454-A697-418E-8EBA-A5A5782C0378}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7D6B5454-A697-418E-8EBA-A5A5782C0378}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7D6B5454-A697-418E-8EBA-A5A5782C0378}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7D6B5454-A697-418E-8EBA-A5A5782C0378}.Release|Any CPU.Build.0 = Release|Any CPU
+		{729F3ECC-9139-4592-89E0-32C2DFFF452A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{729F3ECC-9139-4592-89E0-32C2DFFF452A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{729F3ECC-9139-4592-89E0-32C2DFFF452A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{729F3ECC-9139-4592-89E0-32C2DFFF452A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{409C3DF6-F8FD-4A04-9759-6153AF31053C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{409C3DF6-F8FD-4A04-9759-6153AF31053C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{409C3DF6-F8FD-4A04-9759-6153AF31053C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{409C3DF6-F8FD-4A04-9759-6153AF31053C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A0979E6B-E845-4419-8AA7-36D2630705FC} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{D715A5C9-DDE9-4A97-B7D2-255B1F91314F} = {A10E037B-C155-400E-9C8B-C87D1AC51281}
+		{0AD79A18-ED8E-4CCF-BAD8-A369ED8C1415} = {B15B79DF-24E6-4583-A25F-54E093C7436C}
+		{26F9DC5D-01FB-4A74-9099-C455B32A0502} = {AD96D7C8-7A45-4749-A6C5-11F5069DA5F1}
+		{FE200039-20AB-4076-B633-0A1348809DEB} = {AD96D7C8-7A45-4749-A6C5-11F5069DA5F1}
+		{7D6B5454-A697-418E-8EBA-A5A5782C0378} = {26F9DC5D-01FB-4A74-9099-C455B32A0502}
+		{729F3ECC-9139-4592-89E0-32C2DFFF452A} = {FE200039-20AB-4076-B633-0A1348809DEB}
+		{409C3DF6-F8FD-4A04-9759-6153AF31053C} = {0877EE84-1489-4446-AAF0-78CA277034EB}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {239091EB-8A08-4321-9282-766EF72FE3E4}
+	EndGlobalSection
+EndGlobal

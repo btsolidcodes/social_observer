@@ -1,0 +1,99 @@
+{
+	"id": "c314dfc9-7e7e-44a8-9f97-0f76df4cfead",
+	"name": "Analytics - Development",
+	"values": [
+		{
+			"key": "UrlLogin",
+			"value": "http://localhost:5001/API/v1.0/User/Account/Login",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlBase",
+			"value": "http://localhost:5005",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminInstagramGroupedDataImportProfilesData",
+			"value": "/API/v1.0/Admin/InstagramGroupedData/ImportInstagramProfilesData",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminInstagramGroupedDataList",
+			"value": "/API/v1.0/Admin/InstagramGroupedData",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminInstagramGroupedDataImportData",
+			"value": "/API/v1.0/Admin/InstagramGroupedData/ImportInstagramData",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "MasterUser",
+			"value": "master@SC.SocialObserver.com",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "MasterPassword",
+			"value": "",
+			"type": "secret",
+			"enabled": true
+		},
+		{
+			"key": "AccessTokenExpiration",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminCommonStructureImportScrapers",
+			"value": "/API/v1.0/Admin/CommonStructure/ImportScrapers",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminCommonStructureListScrapers",
+			"value": "/API/v1.0/Admin/CommonStructure/ListScrapers",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminCommonStructureListScraperRuns",
+			"value": "/API/v1.0/Admin/CommonStructure/ListScraperRuns/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminCommonStructureImportRuns",
+			"value": "/API/v1.0/Admin/CommonStructure/ImportScraperRuns/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "AccessToken",
+			"value": "",
+			"type": "secret",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminInstagramIndexProcess",
+			"value": "/API/v1.0/Admin/InstagramIndex/ProcessByDate/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminInstagramIndexList",
+			"value": "/API/v1.0/Admin/InstagramIndex",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2025-05-12T15:01:47.647Z",
+	"_postman_exported_using": "Postman/11.44.6"
+}

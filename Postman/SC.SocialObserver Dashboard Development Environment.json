@@ -1,0 +1,57 @@
+{
+	"id": "acd94587-7139-457e-abda-ce278a1c9e92",
+	"name": "Dashboard - Development",
+	"values": [
+		{
+			"key": "MasterUser",
+			"value": "master@SC.SocialObserver.com",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "MasterPassword",
+			"value": "",
+			"type": "secret",
+			"enabled": true
+		},
+		{
+			"key": "UrlLogin",
+			"value": "http://localhost:5001/API/v1.0/User/Account/Login",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminImportInstagramProcessedData",
+			"value": "/API/v1.0/Admin/Import/ImportInstagramProcessedData/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlBase",
+			"value": "http://localhost:5007",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "AccessToken",
+			"value": "",
+			"type": "secret",
+			"enabled": true
+		},
+		{
+			"key": "AccessTokenExpiration",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "UrlUserInstagramProcessedDataList",
+			"value": "/API/v1.0/User/InstagramProcessedData",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2025-05-12T15:02:12.967Z",
+	"_postman_exported_using": "Postman/11.44.6"
+}

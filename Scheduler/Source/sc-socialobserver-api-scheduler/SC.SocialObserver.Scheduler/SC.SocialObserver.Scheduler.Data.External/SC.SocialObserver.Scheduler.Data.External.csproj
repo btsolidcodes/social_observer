@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>disable</Nullable>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<GenerateDocumentationFile>True</GenerateDocumentationFile>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.0" />
+	  <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\SC.SocialObserver.Scheduler.Domain\SC.SocialObserver.Scheduler.Domain.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="SC.SocialObserver.BaseLibraries.Data.External">
+			<HintPath>..\SC.SocialObserver.BaseLibraries\SC.SocialObserver.BaseLibraries.Data.External.dll</HintPath>
+		</Reference>
+		<Reference Include="SC.SocialObserver.BaseLibraries.Domain">
+			<HintPath>..\SC.SocialObserver.BaseLibraries\SC.SocialObserver.BaseLibraries.Domain.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+
+</Project>

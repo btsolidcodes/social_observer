@@ -1,0 +1,3274 @@
+{
+	"info": {
+		"_postman_id": "e3e33a47-94c5-43c1-862f-66bf7ed89177",
+		"name": "SC.SocialObserver",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "30069389",
+		"_collection_link": "https://solidcodes.postman.co/workspace/SC.SocialObserver~b027209a-c659-4b34-a587-8a6540c6f96c/collection/30069389-e3e33a47-94c5-43c1-862f-66bf7ed89177?action=share&source=collection_link&creator=30069389"
+	},
+	"item": [
+		{
+			"name": "APIFY",
+			"item": [
+				{
+					"name": "Actors",
+					"item": [
+						{
+							"name": "Get",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{BaseUrl}}{{GetActorsUrl}}/{{ActorId}}",
+									"host": [
+										"{{BaseUrl}}{{GetActorsUrl}}"
+									],
+									"path": [
+										"{{ActorId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "List",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const httpStatusCode = pm.response.code;\r",
+											"const itemIndex = 1;\r",
+											"\r",
+											"if (httpStatusCode == 200) {\r",
+											"\r",
+											"    const jsonRaw = JSON.parse(pm.response.text());\r",
+											"\r",
+											"    pm.test(jsonRaw.data.items.length + \" listed Actors.\", function() {\r",
+											"        (pm.response.to.have.status(200));\r",
+											"    });\r",
+											"\r",
+											"    if (itemIndex < jsonRaw.data.items.length) {\r",
+											"        pm.collectionVariables.set(\"ActorId\", jsonRaw.data.items[itemIndex].id);\r",
+											"    }\r",
+											"}"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{BaseUrl}}{{GetActorsUrl}}?my=false&offset=0&limit=100&desc=false",
+									"host": [
+										"{{BaseUrl}}{{GetActorsUrl}}"
+									],
+									"query": [
+										{
+											"key": "my",
+											"value": "false"
+										},
+										{
+											"key": "offset",
+											"value": "0"
+										},
+										{
+											"key": "limit",
+											"value": "100"
+										},
+										{
+											"key": "desc",
+											"value": "false"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Runs",
+					"item": [
+						{
+							"name": "List",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const httpStatusCode = pm.response.code;\r",
+											"const itemIndex = 0;\r",
+											"\r",
+											"if (httpStatusCode == 200) {\r",
+											"\r",
+											"    const jsonRaw = JSON.parse(pm.response.text());\r",
+											"\r",
+											"    pm.test(jsonRaw.data.items.length + \" listed Runs.\", function() {\r",
+											"        (pm.response.to.have.status(200));\r",
+											"    });\r",
+											"\r",
+											"    if (itemIndex < jsonRaw.data.items.length) {\r",
+											"        pm.collectionVariables.set(\"RunId\", jsonRaw.data.items[itemIndex].id);\r",
+											"        pm.collectionVariables.set(\"DatasetId\", jsonRaw.data.items[itemIndex].defaultDatasetId);\r",
+											"    }\r",
+											"}"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{BaseUrl}}{{GetRunsUrl}}?status=SUCCEEDED",
+									"host": [
+										"{{BaseUrl}}{{GetRunsUrl}}"
+									],
+									"query": [
+										{
+											"key": "status",
+											"value": "SUCCEEDED"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Storage",
+					"item": [
+						{
+							"name": "Get Dataset",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{BaseUrl}}{{GetDatasetUrl}}/{{DatasetId}}",
+									"host": [
+										"{{BaseUrl}}{{GetDatasetUrl}}"
+									],
+									"path": [
+										"{{DatasetId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Instagram - Get Dataset Items",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{BaseUrl}}{{GetDatasetUrl}}/{{DefaultDatasetId}}/items?format=json&skipEmpty=true&skipHidden=true",
+									"host": [
+										"{{BaseUrl}}{{GetDatasetUrl}}"
+									],
+									"path": [
+										"{{DefaultDatasetId}}",
+										"items"
+									],
+									"query": [
+										{
+											"key": "format",
+											"value": "json"
+										},
+										{
+											"key": "fields",
+											"value": "id,caption,hashtags,comments,likesCount,timestamp,ownerFullName,isSponsored,isPinned",
+											"disabled": true
+										},
+										{
+											"key": "desc",
+											"value": "true",
+											"disabled": true
+										},
+										{
+											"key": "skipEmpty",
+											"value": "true"
+										},
+										{
+											"key": "skipHidden",
+											"value": "true"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Instagram Profile - Get Dataset Items",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{BaseUrl}}{{GetDatasetUrl}}/{{InstagramProfileDatasetId}}/items?format=json&skipEmpty=true&skipHidden=true",
+									"host": [
+										"{{BaseUrl}}{{GetDatasetUrl}}"
+									],
+									"path": [
+										"{{InstagramProfileDatasetId}}",
+										"items"
+									],
+									"query": [
+										{
+											"key": "format",
+											"value": "json"
+										},
+										{
+											"key": "fields",
+											"value": "id,caption,hashtags,comments,likesCount,timestamp,ownerFullName,isSponsored,isPinned",
+											"disabled": true
+										},
+										{
+											"key": "desc",
+											"value": "true",
+											"disabled": true
+										},
+										{
+											"key": "skipEmpty",
+											"value": "true"
+										},
+										{
+											"key": "skipHidden",
+											"value": "true"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Auth Manager",
+			"item": [
+				{
+					"name": "Admin",
+					"item": [
+						{
+							"name": "Client",
+							"item": [
+								{
+									"name": "Create",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"\r",
+													"if (httpStatusCode == 201) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(\"Client created.\", function() {\r",
+													"        (pm.response.to.have.status(201));\r",
+													"    });\r",
+													"\r",
+													"    pm.collectionVariables.set(\"ClientId\", jsonRaw.Id);\r",
+													"    pm.collectionVariables.set(\"ClientName\", jsonRaw.Name);\r",
+													"\tpm.collectionVariables.set(\"ClientStatus\", jsonRaw.Status);\r",
+													"\tpm.collectionVariables.set(\"ClientStatusId\", jsonRaw.StatusId);\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"Name\": \"SC.SocialObserver\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminClientCreate}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminClientCreate}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Get",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"\r",
+													"if (httpStatusCode == 200) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(\"Client retrieved.\", function() {\r",
+													"        (pm.response.to.have.status(200));\r",
+													"    });\r",
+													"\r",
+													"    pm.collectionVariables.set(\"ClientId\", jsonRaw.Id);\r",
+													"    pm.collectionVariables.set(\"ClientName\", jsonRaw.Name);\r",
+													"\tpm.collectionVariables.set(\"ClientStatus\", jsonRaw.Status);\r",
+													"\tpm.collectionVariables.set(\"ClientStatusId\", jsonRaw.StatusId);\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminClientGet}}{{ClientId}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminClientGet}}{{ClientId}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "List",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"const itemIndex = 0;\r",
+													"\r",
+													"if (httpStatusCode == 200) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(responseBody);\r",
+													"\r",
+													"    pm.test(jsonRaw.length + \" listed Clients.\", function() {\r",
+													"        (pm.response.to.have.status(200));\r",
+													"    });\r",
+													"\r",
+													"    if (itemIndex < jsonRaw.length) {\r",
+													"\r",
+													"        const jsonData = jsonRaw[itemIndex];\r",
+													"\r",
+													"        pm.collectionVariables.set(\"ClientId\", jsonData.Id);\r",
+													"\t\tpm.collectionVariables.set(\"ClientName\", jsonData.Name);\r",
+													"\t\tpm.collectionVariables.set(\"ClientStatus\", jsonData.Status);\r",
+													"\t\tpm.collectionVariables.set(\"ClientStatusId\", jsonData.StatusId);\r",
+													"\r",
+													"        pm.test(\"Client configured: \" + jsonData.Name + \".\", function() {\r",
+													"            (pm.response.to.have.status(200));\r",
+													"        });\r",
+													"    }\r",
+													"\r",
+													"}\r",
+													"\r",
+													"if(httpStatusCode == 204){\r",
+													"\r",
+													"\tpm.test(\"No records found.\", function() {\r",
+													"\t\t\t(pm.response.to.have.status(204));\r",
+													"\t});\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminClientList}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminClientList}}"
+											],
+											"query": [
+												{
+													"key": "name",
+													"value": "SC.SocialObserver",
+													"disabled": true
+												},
+												{
+													"key": "status",
+													"value": "1",
+													"disabled": true
+												},
+												{
+													"key": "createdStart",
+													"value": "2025/04/15",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Update",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"\r",
+													"if (httpStatusCode == 200) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(\"Client updated and retrieved.\", function() {\r",
+													"        (pm.response.to.have.status(200));\r",
+													"    });\r",
+													"\r",
+													"    pm.collectionVariables.set(\"ClientId\", jsonRaw.Id);\r",
+													"    pm.collectionVariables.set(\"ClientName\", jsonRaw.Name);\r",
+													"\tpm.collectionVariables.set(\"ClientStatus\", jsonRaw.Status);\r",
+													"\tpm.collectionVariables.set(\"ClientStatusId\", jsonRaw.StatusId);\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "PUT",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"Id\": \"{{ClientId}}\",\r\n    \"Name\": \"SC.SocialObserver\",\r\n    \"Status\": 1\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminClientUpdate}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminClientUpdate}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Delete",
+									"request": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminClientDelete}}{{ClientId}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminClientDelete}}{{ClientId}}"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Application",
+							"item": [
+								{
+									"name": "Create",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"\r",
+													"if (httpStatusCode == 201) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(\"Application created and retrieved.\", function() {\r",
+													"        (pm.response.to.have.status(201));\r",
+													"    });\r",
+													"\r",
+													"    pm.collectionVariables.set(\"ApplicationId\", jsonRaw.Id);\r",
+													"    pm.collectionVariables.set(\"ApplicationName\", jsonRaw.Name);\r",
+													"\tpm.collectionVariables.set(\"ApplicationStatus\", jsonRaw.Status);\r",
+													"\tpm.collectionVariables.set(\"ApplicationStatusId\", jsonRaw.StatusId);\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"Name\": \"SC.SocialObserver Auth Manager\",\r\n    \"ClientId\": \"{{ClientId}}\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminApplicationCreate}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminApplicationCreate}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Get",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"\r",
+													"if (httpStatusCode == 200) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(\"Application retrieved.\", function() {\r",
+													"        (pm.response.to.have.status(200));\r",
+													"    });\r",
+													"\r",
+													"    pm.collectionVariables.set(\"ApplicationId\", jsonRaw.Id);\r",
+													"    pm.collectionVariables.set(\"ApplicationName\", jsonRaw.Name);\r",
+													"\tpm.collectionVariables.set(\"ApplicationStatus\", jsonRaw.Status);\r",
+													"\tpm.collectionVariables.set(\"ApplicationStatusId\", jsonRaw.StatusId);\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminApplicationGet}}{{ApplicationId}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminApplicationGet}}{{ApplicationId}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "List",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"const itemIndex = 0;\r",
+													"\r",
+													"if (httpStatusCode == 200) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(jsonRaw.length + \" listed Applications.\", function() {\r",
+													"        (pm.response.to.have.status(200));\r",
+													"    });\r",
+													"\r",
+													"    if (itemIndex < jsonRaw.length) {\r",
+													"\r",
+													"        const jsonData = jsonRaw[itemIndex];\r",
+													"\r",
+													"        pm.collectionVariables.set(\"ApplicationId\", jsonData.Id);\r",
+													"        pm.collectionVariables.set(\"ApplicationName\", jsonData.Name);\r",
+													"\t    pm.collectionVariables.set(\"ApplicationStatus\", jsonData.Status);\r",
+													"\t    pm.collectionVariables.set(\"ApplicationStatusId\", jsonData.StatusId);\r",
+													"\r",
+													"        pm.test(\"Application configured: \" + jsonData.Name + \".\", function() {\r",
+													"            (pm.response.to.have.status(200));\r",
+													"        });\r",
+													"    }\r",
+													"\r",
+													"}\r",
+													"\r",
+													"if(httpStatusCode == 204){\r",
+													"\r",
+													"\tpm.test(\"No records found.\", function() {\r",
+													"\t\t\t(pm.response.to.have.status(204));\r",
+													"\t});\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminApplicationList}}?clientId={{ClientId}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminApplicationList}}"
+											],
+											"query": [
+												{
+													"key": "clientId",
+													"value": "{{ClientId}}"
+												},
+												{
+													"key": "name",
+													"value": "SC.SocialObserver",
+													"disabled": true
+												},
+												{
+													"key": "status",
+													"value": "1",
+													"disabled": true
+												},
+												{
+													"key": "createdStart",
+													"value": "2025/04/16",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Update",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"\r",
+													"if (httpStatusCode == 200) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(\"Application updated and retrieved.\", function() {\r",
+													"        (pm.response.to.have.status(200));\r",
+													"    });\r",
+													"\r",
+													"    pm.collectionVariables.set(\"ApplicationId\", jsonRaw.Id);\r",
+													"    pm.collectionVariables.set(\"ApplicationName\", jsonRaw.Name);\r",
+													"\tpm.collectionVariables.set(\"ApplicationStatus\", jsonRaw.Status);\r",
+													"\tpm.collectionVariables.set(\"ApplicationStatusId\", jsonRaw.StatusId);\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "PUT",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"Id\": \"{{ApplicationId}}\",\r\n    \"Name\": \"SC.SocialObserver Auth Manager\",\r\n    \"Status\": 1\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminApplicationUpdate}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminApplicationUpdate}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Delete",
+									"request": {
+										"method": "DELETE",
+										"header": [],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminApplicationDelete}}{{ApplicationId}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminApplicationDelete}}{{ApplicationId}}"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "User",
+							"item": [
+								{
+									"name": "Create",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"\r",
+													"if (httpStatusCode == 201) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(\"User created and retrieved.\", function() {\r",
+													"        (pm.response.to.have.status(201));\r",
+													"    });\r",
+													"\r",
+													"    pm.collectionVariables.set(\"UserId\", jsonRaw.Id);\r",
+													"    pm.collectionVariables.set(\"UserEmail\", jsonRaw.Email);\r",
+													"    pm.collectionVariables.set(\"UserDisplayName\", jsonRaw.DisplayName);\r",
+													"    pm.collectionVariables.set(\"UserPhoneNumber\", jsonRaw.PhoneNumber);\r",
+													"    pm.collectionVariables.set(\"UserUserName\", jsonRaw.UserName);\r",
+													"\tpm.collectionVariables.set(\"UserStatus\", jsonRaw.Status);\r",
+													"\tpm.collectionVariables.set(\"UserStatusId\", jsonRaw.StatusId);\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"Email\": \"bruno@solidcodes.io\",\r\n    \"DisplayName\": \"Bruno Tavares\",\r\n    \"PhoneNumber\": \"61981659613\",\r\n    \"Role\": 1,\r\n    \"ApplicationId\": \"{{ApplicationId}}\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminUserCreate}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminUserCreate}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Get",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"\r",
+													"if (httpStatusCode == 200) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(\"User created and retrieved.\", function() {\r",
+													"        (pm.response.to.have.status(200));\r",
+													"    });\r",
+													"\r",
+													"    pm.collectionVariables.set(\"UserId\", jsonRaw.Id);\r",
+													"    pm.collectionVariables.set(\"UserEmail\", jsonRaw.Email);\r",
+													"    pm.collectionVariables.set(\"UserDisplayName\", jsonRaw.DisplayName);\r",
+													"    pm.collectionVariables.set(\"UserPhoneNumber\", jsonRaw.PhoneNumber);\r",
+													"    pm.collectionVariables.set(\"UserUserName\", jsonRaw.UserName);\r",
+													"\tpm.collectionVariables.set(\"UserStatus\", jsonRaw.Status);\r",
+													"\tpm.collectionVariables.set(\"UserStatusId\", jsonRaw.StatusId);\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminUserGet}}{{UserId}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminUserGet}}{{UserId}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "List",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"const itemIndex = 0;\r",
+													"\r",
+													"if (httpStatusCode == 200) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(jsonRaw.length + \" listed Users.\", function() {\r",
+													"        (pm.response.to.have.status(200));\r",
+													"    });\r",
+													"\r",
+													"    if (itemIndex < jsonRaw.length) {\r",
+													"\r",
+													"        const jsonData = jsonRaw[itemIndex];\r",
+													"\r",
+													"        pm.collectionVariables.set(\"UserId\", jsonData.Id);\r",
+													"        pm.collectionVariables.set(\"UserEmail\", jsonData.Email);\r",
+													"        pm.collectionVariables.set(\"UserDisplayName\", jsonData.DisplayName);\r",
+													"        pm.collectionVariables.set(\"UserPhoneNumber\", jsonData.PhoneNumber);\r",
+													"        pm.collectionVariables.set(\"UserUserName\", jsonData.UserName);\r",
+													"\t    pm.collectionVariables.set(\"UserStatus\", jsonData.Status);\r",
+													"\t    pm.collectionVariables.set(\"UserStatusId\", jsonData.StatusId);\r",
+													"\r",
+													"        pm.test(\"User configured: \" + jsonData.UserName + \".\", function() {\r",
+													"            (pm.response.to.have.status(200));\r",
+													"        });\r",
+													"    }\r",
+													"\r",
+													"}\r",
+													"\r",
+													"if(httpStatusCode == 204){\r",
+													"\r",
+													"\tpm.test(\"No records found.\", function() {\r",
+													"\t\t\t(pm.response.to.have.status(204));\r",
+													"\t});\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminUserList}}?clientId={{ClientId}}&status=1",
+											"host": [
+												"{{UrlBase}}{{UrlAdminUserList}}"
+											],
+											"query": [
+												{
+													"key": "applicationId",
+													"value": "{{ApplicationId}}",
+													"disabled": true
+												},
+												{
+													"key": "clientId",
+													"value": "{{ClientId}}"
+												},
+												{
+													"key": "email",
+													"value": "@gmail.com",
+													"disabled": true
+												},
+												{
+													"key": "status",
+													"value": "1"
+												},
+												{
+													"key": "createdStart",
+													"value": "2025/04/18",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Update",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"\r",
+													"if (httpStatusCode == 200) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(\"User created and retrieved.\", function() {\r",
+													"        (pm.response.to.have.status(200));\r",
+													"    });\r",
+													"\r",
+													"    pm.collectionVariables.set(\"UserId\", jsonRaw.Id);\r",
+													"    pm.collectionVariables.set(\"UserEmail\", jsonRaw.Email);\r",
+													"    pm.collectionVariables.set(\"UserDisplayName\", jsonRaw.DisplayName);\r",
+													"    pm.collectionVariables.set(\"UserPhoneNumber\", jsonRaw.PhoneNumber);\r",
+													"    pm.collectionVariables.set(\"UserUserName\", jsonRaw.UserName);\r",
+													"\tpm.collectionVariables.set(\"UserStatus\", jsonRaw.Status);\r",
+													"\tpm.collectionVariables.set(\"UserStatusId\", jsonRaw.StatusId);\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "PUT",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"Id\": \"{{UserId}}\",\r\n    \"DisplayName\": \"Bruno Tavares\",\r\n    \"Status\": 1\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminUserUpdate}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminUserUpdate}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Delete",
+									"request": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminUserDelete}}{{UserId}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminUserDelete}}{{UserId}}"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					],
+					"auth": {
+						"type": "bearer",
+						"bearer": [
+							{
+								"key": "token",
+								"value": "{{AccessToken}}",
+								"type": "string"
+							}
+						]
+					},
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"packages": {},
+								"exec": [
+									""
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"packages": {},
+								"exec": [
+									""
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "User",
+					"item": [
+						{
+							"name": "Account",
+							"item": [
+								{
+									"name": "Login",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"\r",
+													"if (httpStatusCode == 201) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(\"Access token retrieved.\", function() {\r",
+													"        (pm.response.to.have.status(201));\r",
+													"    });\r",
+													"\r",
+													"    pm.environment.set(\"AccessToken\", jsonRaw.AccessToken);\r",
+													"    pm.environment.set(\"AccessTokenExpiration\", jsonRaw.Expires);\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"UserName\": \"{{MasterUser}}\",\r\n    \"Password\": \"{{MasterPassword}}\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{UrlBase}}{{UrlLogin}}",
+											"host": [
+												"{{UrlBase}}{{UrlLogin}}"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Scraper",
+			"item": [
+				{
+					"name": "Admin",
+					"item": [
+						{
+							"name": "Account",
+							"item": [
+								{
+									"name": "Login",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"\r",
+													"if (httpStatusCode == 201) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(\"Access token retrieved.\", function() {\r",
+													"        (pm.response.to.have.status(201));\r",
+													"    });\r",
+													"\r",
+													"    pm.environment.set(\"AccessToken\", jsonRaw.AccessToken);\r",
+													"    pm.environment.set(\"AccessTokenExpiration\", jsonRaw.Expires);\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"UserName\": \"{{MasterUser}}\",\r\n    \"Password\": \"{{MasterPassword}}\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{UrlLogin}}",
+											"host": [
+												"{{UrlLogin}}"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Scraper",
+							"item": [
+								{
+									"name": "Create",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"const itemIndex = 0;\r",
+													"\r",
+													"if (httpStatusCode == 201) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(jsonRaw.length + \" created Scrapers.\", function() {\r",
+													"        (pm.response.to.have.status(201));\r",
+													"    });\r",
+													"\r",
+													"    if (itemIndex < jsonRaw.length) {\r",
+													"\r",
+													"        const jsonData = jsonRaw[itemIndex];\r",
+													"\r",
+													"        pm.collectionVariables.set(\"ScraperId\", jsonData.Id);\r",
+													"        pm.collectionVariables.set(\"ScraperDataId\", jsonData.DataId);\r",
+													"\t\tpm.collectionVariables.set(\"ScraperTitle\", jsonData.Title);\r",
+													"\t\tpm.collectionVariables.set(\"ScraperName\", jsonData.Name);\r",
+													"\t\tpm.collectionVariables.set(\"ScraperDescription\", jsonData.Description);\r",
+													"\t\tpm.collectionVariables.set(\"ScraperStatus\", jsonData.Status);\r",
+													"\t\tpm.collectionVariables.set(\"ScraperStatusId\", jsonData.StatusId);\r",
+													"\r",
+													"        pm.test(\"Scraper configured: \" + jsonData.Name + \".\", function() {\r",
+													"            (pm.response.to.have.status(201));\r",
+													"        });\r",
+													"    }\r",
+													"\r",
+													"}\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"Scrapers\": [\r\n        {\r\n            \"DataId\": \"dSCLg0C3YEZ83HzYX\",\r\n            \"Title\": \"Instagram Profile Scraper\",\r\n            \"Description\": \"Empty when listing from APIFY.\",\r\n            \"Name\": \"instagram-profile-scraper\",\r\n            \"CreatedAt\": \"2021-11-15T08:44:42-3\",\r\n            \"ModifiedAt\": \"2025-05-09T04:11:59-3\"\r\n        },\r\n        {\r\n            \"DataId\": \"shu8hvrXbJbY3Eb9W\",\r\n            \"Title\": \"Instagram Scraper\",\r\n            \"Description\": \"Empty when listing from APIFY.\",\r\n            \"Name\": \"instagram-scraper\",\r\n            \"CreatedAt\": \"2019-04-30T13:43:08-3\",\r\n            \"ModifiedAt\": \"2025-05-09T04:11:50-3\"\r\n        }\r\n    ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminScraperCreate}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminScraperCreate}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Get",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"\r",
+													"if (httpStatusCode == 200) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(\"Scraper retrieved.\", function() {\r",
+													"        (pm.response.to.have.status(200));\r",
+													"    });\r",
+													"\r",
+													"    pm.collectionVariables.set(\"ScraperId\", jsonRaw.Id);\r",
+													"    pm.collectionVariables.set(\"ScraperDataId\", jsonRaw.DataId);\r",
+													"    pm.collectionVariables.set(\"ScraperTitle\", jsonRaw.Title);\r",
+													"    pm.collectionVariables.set(\"ScraperName\", jsonRaw.Name);\r",
+													"    pm.collectionVariables.set(\"ScraperDescription\", jsonRaw.Description);\r",
+													"    pm.collectionVariables.set(\"ScraperStatus\", jsonRaw.Status);\r",
+													"    pm.collectionVariables.set(\"ScraperStatusId\", jsonRaw.StatusId);\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminScraperGet}}{{ScraperId}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminScraperGet}}{{ScraperId}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Get from APIFY",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminScraperGetFromAPIFY}}{{ActorId}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminScraperGetFromAPIFY}}{{ActorId}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "List",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"const itemIndex = 1;\r",
+													"\r",
+													"if (httpStatusCode == 200) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(jsonRaw.length + \" listed Scrapers.\", function() {\r",
+													"        (pm.response.to.have.status(200));\r",
+													"    });\r",
+													"\r",
+													"    if (itemIndex < jsonRaw.length) {\r",
+													"\r",
+													"        const jsonData = jsonRaw[itemIndex];\r",
+													"\r",
+													"        pm.collectionVariables.set(\"ScraperId\", jsonData.Id);\r",
+													"        pm.collectionVariables.set(\"ScraperDataId\", jsonData.DataId);\r",
+													"\t\tpm.collectionVariables.set(\"ScraperTitle\", jsonData.Title);\r",
+													"\t\tpm.collectionVariables.set(\"ScraperName\", jsonData.Name);\r",
+													"\t\tpm.collectionVariables.set(\"ScraperDescription\", jsonData.Description);\r",
+													"\t\tpm.collectionVariables.set(\"ScraperStatus\", jsonData.Status);\r",
+													"\t\tpm.collectionVariables.set(\"ScraperStatusId\", jsonData.StatusId);\r",
+													"\r",
+													"        pm.test(\"Scraper configured: \" + jsonData.Name + \".\", function() {\r",
+													"            (pm.response.to.have.status(200));\r",
+													"        });\r",
+													"    }\r",
+													"\r",
+													"}\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminScraperList}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminScraperList}}"
+											],
+											"query": [
+												{
+													"key": "title",
+													"value": "Instagram",
+													"disabled": true
+												},
+												{
+													"key": "createdAtStart",
+													"value": "2025/04/24",
+													"disabled": true
+												},
+												{
+													"key": "status",
+													"value": "1",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "List from APIFY",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminScraperListFromAPIFY}}?name=instagram",
+											"host": [
+												"{{UrlBase}}{{UrlAdminScraperListFromAPIFY}}"
+											],
+											"query": [
+												{
+													"key": "title",
+													"value": "",
+													"disabled": true
+												},
+												{
+													"key": "name",
+													"value": "instagram"
+												},
+												{
+													"key": "createdAtStart",
+													"value": "",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Scraper Run",
+							"item": [
+								{
+									"name": "Create",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"const itemIndex = 0;\r",
+													"\r",
+													"if (httpStatusCode == 201) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(responseBody);\r",
+													"\r",
+													"    pm.test(jsonRaw.length + \" created Runs.\", function() {\r",
+													"        (pm.response.to.have.status(201));\r",
+													"    });\r",
+													"\r",
+													"    if (itemIndex < jsonRaw.length) {\r",
+													"\r",
+													"        const jsonData = jsonRaw[itemIndex];\r",
+													"\r",
+													"        pm.collectionVariables.set(\"RunId\", jsonData.Id);\r",
+													"        pm.collectionVariables.set(\"RunDataId\", jsonData.DataId);\r",
+													"        pm.collectionVariables.set(\"RunDatasetId\", jsonData.DatasetId);\r",
+													"        pm.collectionVariables.set(\"RunDataStatus\", jsonData.DataStatus);\r",
+													"\t\tpm.collectionVariables.set(\"RunStatus\", jsonData.Status);\r",
+													"\t\tpm.collectionVariables.set(\"RunStatusId\", jsonData.StatusId);\r",
+													"\r",
+													"        pm.test(\"Run configured: \" + jsonData.Name + \".\", function() {\r",
+													"            (pm.response.to.have.status(201));\r",
+													"        });\r",
+													"    }\r",
+													"\r",
+													"}\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"Runs\": [\r\n        {\r\n            \"ScraperId\": \"478aa5a6-aea0-4022-4c33-08dd8f0a39a4\",\r\n            \"DataId\": \"62kK22L3Lx1UZAjQh\",\r\n            \"DataStatus\": \"SUCCEEDED\",\r\n            \"DatasetId\": \"FEf5KgDR6uOytIBaB\",\r\n            \"StartedAt\": \"2025-05-11T18:43:16-3\",\r\n            \"FinishedAt\": \"2025-05-11T18:46:36-3\"\r\n        }\r\n    ]\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminScraperRunCreate}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminScraperRunCreate}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Get",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"\r",
+													"if (httpStatusCode == 200) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(\"Run retrieved.\", function() {\r",
+													"        (pm.response.to.have.status(200));\r",
+													"    });\r",
+													"\r",
+													"    pm.collectionVariables.set(\"RunId\", jsonRaw.Id);\r",
+													"    pm.collectionVariables.set(\"RunDataId\", jsonRaw.DataId);\r",
+													"    pm.collectionVariables.set(\"RunDatasetId\", jsonRaw.DatasetId);\r",
+													"    pm.collectionVariables.set(\"RunDataStatus\", jsonRaw.DataStatus);\r",
+													"    pm.collectionVariables.set(\"RunStatus\", jsonRaw.Status);\r",
+													"    pm.collectionVariables.set(\"RunStatusId\", jsonRaw.StatusId);\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminScraperRunGet}}{{RunId}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminScraperRunGet}}{{RunId}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "List",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"const itemIndex = 0;\r",
+													"\r",
+													"if (httpStatusCode == 200) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(responseBody);\r",
+													"\r",
+													"    pm.test(jsonRaw.length + \" listed Runs.\", function() {\r",
+													"        (pm.response.to.have.status(200));\r",
+													"    });\r",
+													"\r",
+													"    if (itemIndex < jsonRaw.length) {\r",
+													"\r",
+													"        const jsonData = jsonRaw[itemIndex];\r",
+													"\r",
+													"        pm.collectionVariables.set(\"RunId\", jsonData.Id);\r",
+													"        pm.collectionVariables.set(\"RunDataId\", jsonData.DataId);\r",
+													"        pm.collectionVariables.set(\"RunDatasetId\", jsonData.DatasetId);\r",
+													"        pm.collectionVariables.set(\"RunDataStatus\", jsonData.DataStatus);\r",
+													"\t\tpm.collectionVariables.set(\"RunStatus\", jsonData.Status);\r",
+													"\t\tpm.collectionVariables.set(\"RunStatusId\", jsonData.StatusId);\r",
+													"\r",
+													"        pm.test(\"Run configured: \" + jsonData.Name + \".\", function() {\r",
+													"            (pm.response.to.have.status(200));\r",
+													"        });\r",
+													"    }\r",
+													"\r",
+													"}\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text",
+												"disabled": true
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminScraperRunList}}?scraperId={{ScraperId}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminScraperRunList}}"
+											],
+											"query": [
+												{
+													"key": "scraperId",
+													"value": "{{ScraperId}}"
+												},
+												{
+													"key": "dataStatus",
+													"value": "",
+													"disabled": true
+												},
+												{
+													"key": "startedAtstart",
+													"value": "2025/04/29",
+													"disabled": true
+												},
+												{
+													"key": "imported",
+													"value": "true",
+													"disabled": true
+												},
+												{
+													"key": "importingError",
+													"value": "true",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "List from APIFY",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminScraperRunListFromAPIFY}}?actorId={{ScraperDataId}}&dataStatus=SUCCEEDED",
+											"host": [
+												"{{UrlBase}}{{UrlAdminScraperRunListFromAPIFY}}"
+											],
+											"query": [
+												{
+													"key": "actorId",
+													"value": "{{ScraperDataId}}"
+												},
+												{
+													"key": "dataStatus",
+													"value": "SUCCEEDED"
+												},
+												{
+													"key": "startedAtstart",
+													"value": "2025/04/24",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Instagram Profile Dataset",
+							"item": [
+								{
+									"name": "Import",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"const itemIndex = 0;\r",
+													"\r",
+													"if (httpStatusCode == 201) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(jsonRaw.length + \" listed Instagram Profile Datasets.\", function() {\r",
+													"        (pm.response.to.have.status(201));\r",
+													"    });\r",
+													"\r",
+													"    if (itemIndex < jsonRaw.length) {\r",
+													"\r",
+													"        const jsonData = jsonRaw[itemIndex];\r",
+													"\r",
+													"        pm.collectionVariables.set(\"InstagramDatasetId\", jsonData.Id);\r",
+													"\r",
+													"        pm.test(\"Instagram Profile Dataset configured: \" + jsonData.Name + \".\", function() {\r",
+													"            (pm.response.to.have.status(201));\r",
+													"        });\r",
+													"    }\r",
+													"\r",
+													"}\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminInstagramProfileDatasetImport}}{{RunDatasetId}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminInstagramProfileDatasetImport}}{{RunDatasetId}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Import All",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminInstagramProfileDatasetImportAll}}{{ScraperId}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminInstagramProfileDatasetImportAll}}{{ScraperId}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "List",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"const itemIndex = 1;\r",
+													"\r",
+													"if (httpStatusCode == 200) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(jsonRaw.DatasetItems.length + \" listed Instagram Profile Datasets.\", function() {\r",
+													"        (pm.response.to.have.status(200));\r",
+													"    });\r",
+													"\r",
+													"    if (itemIndex < jsonRaw.DatasetItems.length) {\r",
+													"\r",
+													"        const jsonData = jsonRaw.DatasetItems[itemIndex];\r",
+													"\r",
+													"        pm.collectionVariables.set(\"InstagramProfileDatasetId\", jsonData.Id);\r",
+													"        console.log( jsonData.Id);\r",
+													"\r",
+													"        pm.test(\"Instagram Profile Dataset configured: \" + jsonData.InputUrl + \".\", function() {\r",
+													"            (pm.response.to.have.status(200));\r",
+													"        });\r",
+													"    }\r",
+													"\r",
+													"}\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminInstagramProfileDatasetList}}?status=1&page=1&pageSize=1000",
+											"host": [
+												"{{UrlBase}}{{UrlAdminInstagramProfileDatasetList}}"
+											],
+											"query": [
+												{
+													"key": "datasetId",
+													"value": "{{RunDatasetId}}",
+													"disabled": true
+												},
+												{
+													"key": "userName",
+													"value": "aguoficial",
+													"disabled": true
+												},
+												{
+													"key": "fullName",
+													"value": "Advocacia-Geral da União (AGU)",
+													"disabled": true
+												},
+												{
+													"key": "status",
+													"value": "1"
+												},
+												{
+													"key": "page",
+													"value": "1"
+												},
+												{
+													"key": "pageSize",
+													"value": "1000"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "List By Run",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminInstagramProfileDatasetListByRun}}?runId=8b1cfeba-57a8-4b29-4d36-08dd8a930eff&page=1&pageSize=100",
+											"host": [
+												"{{UrlBase}}{{UrlAdminInstagramProfileDatasetListByRun}}"
+											],
+											"query": [
+												{
+													"key": "runId",
+													"value": "8b1cfeba-57a8-4b29-4d36-08dd8a930eff"
+												},
+												{
+													"key": "page",
+													"value": "1"
+												},
+												{
+													"key": "pageSize",
+													"value": "100"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Instagram Dataset",
+							"item": [
+								{
+									"name": "Import",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"const itemIndex = 0;\r",
+													"\r",
+													"if (httpStatusCode == 201) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(jsonRaw.length + \" listed Instagram Datasets.\", function() {\r",
+													"        (pm.response.to.have.status(201));\r",
+													"    });\r",
+													"\r",
+													"    if (itemIndex < jsonRaw.length) {\r",
+													"\r",
+													"        const jsonData = jsonRaw[itemIndex];\r",
+													"\r",
+													"        pm.collectionVariables.set(\"InstagramDatasetId\", jsonData.Id);\r",
+													"\r",
+													"        pm.test(\"Instagram Dataset configured: \" + jsonData.Name + \".\", function() {\r",
+													"            (pm.response.to.have.status(201));\r",
+													"        });\r",
+													"    }\r",
+													"\r",
+													"}\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminInstagramDatasetImport}}{{RunDatasetId}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminInstagramDatasetImport}}{{RunDatasetId}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Import All",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminInstagramDatasetImportAll}}{{ScraperId}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminInstagramDatasetImportAll}}{{ScraperId}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "List",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"const itemIndex = 1;\r",
+													"\r",
+													"if (httpStatusCode == 200) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(jsonRaw.DatasetItems.length + \" listed Instagram Datasets.\", function() {\r",
+													"        (pm.response.to.have.status(200));\r",
+													"    });\r",
+													"\r",
+													"    if (itemIndex < jsonRaw.DatasetItems.length) {\r",
+													"\r",
+													"        const jsonData = jsonRaw.DatasetItems[itemIndex];\r",
+													"\r",
+													"        pm.collectionVariables.set(\"InstagramDatasetId\", jsonData.Id);\r",
+													"        console.log( jsonData.Id);\r",
+													"\r",
+													"        pm.test(\"Instagram Dataset configured: \" + jsonData.InputUrl + \".\", function() {\r",
+													"            (pm.response.to.have.status(200));\r",
+													"        });\r",
+													"    }\r",
+													"\r",
+													"}\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminInstagramDatasetList}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminInstagramDatasetList}}"
+											],
+											"query": [
+												{
+													"key": "datasetId",
+													"value": "{{RunDatasetId}}",
+													"disabled": true
+												},
+												{
+													"key": "inputUrl",
+													"value": "https://www.instagram.com/marciomacedopt",
+													"disabled": true
+												},
+												{
+													"key": "timestampStart",
+													"value": "2025/04/29",
+													"disabled": true
+												},
+												{
+													"key": "status",
+													"value": "1",
+													"disabled": true
+												},
+												{
+													"key": "page",
+													"value": "132",
+													"disabled": true
+												},
+												{
+													"key": "pageSize",
+													"value": "100",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "List By Run",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"const itemIndex = 1;\r",
+													"\r",
+													"if (httpStatusCode == 200) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(jsonRaw.DatasetItems.length + \" listed Instagram Datasets.\", function() {\r",
+													"        (pm.response.to.have.status(200));\r",
+													"    });\r",
+													"\r",
+													"    if (itemIndex < jsonRaw.DatasetItems.length) {\r",
+													"\r",
+													"        const jsonData = jsonRaw.DatasetItems[itemIndex];\r",
+													"\r",
+													"        pm.collectionVariables.set(\"InstagramDatasetId\", jsonData.Id);\r",
+													"        console.log( jsonData.Id);\r",
+													"\r",
+													"        pm.test(\"Instagram Dataset configured: \" + jsonData.InputUrl + \".\", function() {\r",
+													"            (pm.response.to.have.status(200));\r",
+													"        });\r",
+													"    }\r",
+													"\r",
+													"}\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminInstagramDatasetListByRun}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminInstagramDatasetListByRun}}"
+											],
+											"query": [
+												{
+													"key": "runId",
+													"value": "",
+													"disabled": true
+												},
+												{
+													"key": "page",
+													"value": "132",
+													"disabled": true
+												},
+												{
+													"key": "pageSize",
+													"value": "100",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Analytics",
+			"item": [
+				{
+					"name": "Admin",
+					"item": [
+						{
+							"name": "Account",
+							"item": [
+								{
+									"name": "Login",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"\r",
+													"if (httpStatusCode == 201) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(\"Access token retrieved.\", function() {\r",
+													"        (pm.response.to.have.status(201));\r",
+													"    });\r",
+													"\r",
+													"    pm.environment.set(\"AccessToken\", jsonRaw.AccessToken);\r",
+													"    pm.environment.set(\"AccessTokenExpiration\", jsonRaw.Expires);\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													"const today = new Date();\r",
+													"const yyyy = today.getFullYear();\r",
+													"const mm = String(today.getMonth() + 1).padStart(2, '0'); // Months are zero-based\r",
+													"const dd = String(today.getDate()).padStart(2, '0');\r",
+													"\r",
+													"const dateToday = `${yyyy}-${mm}-${dd}`;\r",
+													"pm.collectionVariables.set(\"DateToday\", dateToday);"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"UserName\": \"{{MasterUser}}\",\r\n    \"Password\": \"{{MasterPassword}}\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{UrlLogin}}",
+											"host": [
+												"{{UrlLogin}}"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Common Structure",
+							"item": [
+								{
+									"name": "Import Scrapers",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminCommonStructureImportScrapers}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminCommonStructureImportScrapers}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "List Scrapers",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"const itemIndex = 1;\r",
+													"\r",
+													"if (httpStatusCode == 200) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(jsonRaw.length + \" listed Common Scrapers.\", function() {\r",
+													"        (pm.response.to.have.status(200));\r",
+													"    });\r",
+													"\r",
+													"    if (itemIndex < jsonRaw.length) {\r",
+													"\r",
+													"        const jsonData = jsonRaw[itemIndex];\r",
+													"\r",
+													"        pm.collectionVariables.set(\"CommonScraperId\", jsonData.Id);\r",
+													"        pm.collectionVariables.set(\"CommonScraperName\", jsonData.Name);\r",
+													"        pm.collectionVariables.set(\"CommonScraperTitle\", jsonData.Title);\r",
+													"                \r",
+													"        pm.test(\"Common Scraper configured: \" + jsonData.InputUrl + \".\", function() {\r",
+													"            (pm.response.to.have.status(200));\r",
+													"        });\r",
+													"    }\r",
+													"\r",
+													"}\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminCommonStructureListScrapers}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminCommonStructureListScrapers}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Import Scraper Runs",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminCommonStructureImportRuns}}{{CommonScraperId}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminCommonStructureImportRuns}}{{CommonScraperId}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "List Scraper Runs",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminCommonStructureListScraperRuns}}{{CommonScraperId}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminCommonStructureListScraperRuns}}{{CommonScraperId}}"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Instagram Grouped Data",
+							"item": [
+								{
+									"name": "Import Profiles' Data",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminInstagramGroupedDataImportProfilesData}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminInstagramGroupedDataImportProfilesData}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Import Data",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminInstagramGroupedDataImportData}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminInstagramGroupedDataImportData}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "List",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"const itemIndex = 1;\r",
+													"\r",
+													"if (httpStatusCode == 200) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(jsonRaw.length + \" listed Instagram Grouped Data.\", function() {\r",
+													"        (pm.response.to.have.status(200));\r",
+													"    });\r",
+													"\r",
+													"    if (itemIndex < jsonRaw.length) {\r",
+													"\r",
+													"        const jsonData = jsonRaw[itemIndex];\r",
+													"\r",
+													"        pm.collectionVariables.set(\"InstagramGroupedDataId\", jsonData.Id);\r",
+													"        pm.collectionVariables.set(\"InstagramGroupedDataProfileName\", jsonData.ProfileName);\r",
+													"        pm.collectionVariables.set(\"InstagramGroupedDataFullName\", jsonData.FullName);\r",
+													"        \r",
+													"        pm.test(\"Instagram Grouped Data configured: \" + jsonData.InputUrl + \".\", function() {\r",
+													"            (pm.response.to.have.status(200));\r",
+													"        });\r",
+													"    }\r",
+													"\r",
+													"}\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminInstagramGroupedDataList}}?fullName=Ministério da Previdência Social&profileName&status=1",
+											"host": [
+												"{{UrlBase}}{{UrlAdminInstagramGroupedDataList}}"
+											],
+											"query": [
+												{
+													"key": "fullName",
+													"value": "Ministério da Previdência Social"
+												},
+												{
+													"key": "profileName",
+													"value": null
+												},
+												{
+													"key": "status",
+													"value": "1"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Instagram Index",
+							"item": [
+								{
+									"name": "Process By Date",
+									"event": [
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminInstagramIndexProcess}}{{DateToday}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminInstagramIndexProcess}}{{DateToday}}"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "List",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminInstagramIndexList}}?processDate={{DateToday}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminInstagramIndexList}}"
+											],
+											"query": [
+												{
+													"key": "processDate",
+													"value": "{{DateToday}}"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Dashboard",
+			"item": [
+				{
+					"name": "Admin",
+					"item": [
+						{
+							"name": "Account",
+							"item": [
+								{
+									"name": "Login",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"\r",
+													"if (httpStatusCode == 201) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(\"Access token retrieved.\", function() {\r",
+													"        (pm.response.to.have.status(201));\r",
+													"    });\r",
+													"\r",
+													"    pm.environment.set(\"AccessToken\", jsonRaw.AccessToken);\r",
+													"    pm.environment.set(\"AccessTokenExpiration\", jsonRaw.Expires);\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													"const today = new Date();\r",
+													"const yyyy = today.getFullYear();\r",
+													"const mm = String(today.getMonth() + 1).padStart(2, '0'); // Months are zero-based\r",
+													"const dd = String(today.getDate()).padStart(2, '0');\r",
+													"\r",
+													"const dateToday = `${yyyy}-${mm}-${dd}`;\r",
+													"pm.collectionVariables.set(\"DateToday\", dateToday);"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"UserName\": \"{{MasterUser}}\",\r\n    \"Password\": \"{{MasterPassword}}\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{UrlLogin}}",
+											"host": [
+												"{{UrlLogin}}"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Import",
+							"item": [
+								{
+									"name": "Import Instagram Processed Data",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlAdminImportInstagramProcessedData}}{{DateToday}}",
+											"host": [
+												"{{UrlBase}}{{UrlAdminImportInstagramProcessedData}}{{DateToday}}"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "User",
+					"item": [
+						{
+							"name": "Account",
+							"item": [
+								{
+									"name": "Login",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"const httpStatusCode = pm.response.code;\r",
+													"\r",
+													"if (httpStatusCode == 201) {\r",
+													"\r",
+													"    const jsonRaw = JSON.parse(pm.response.text());\r",
+													"\r",
+													"    pm.test(\"Access token retrieved.\", function() {\r",
+													"        (pm.response.to.have.status(201));\r",
+													"    });\r",
+													"\r",
+													"    pm.environment.set(\"AccessToken\", jsonRaw.AccessToken);\r",
+													"    pm.environment.set(\"AccessTokenExpiration\", jsonRaw.Expires);\r",
+													"\r",
+													"}"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													"const today = new Date();\r",
+													"const yyyy = today.getFullYear();\r",
+													"const mm = String(today.getMonth() + 1).padStart(2, '0'); // Months are zero-based\r",
+													"const dd = String(today.getDate()).padStart(2, '0');\r",
+													"\r",
+													"const dateToday = `${yyyy}-${mm}-${dd}`;\r",
+													"pm.collectionVariables.set(\"DateToday\", dateToday);"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"UserName\": \"{{MasterUser}}\",\r\n    \"Password\": \"{{MasterPassword}}\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{UrlLogin}}",
+											"host": [
+												"{{UrlLogin}}"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Instagram Processed Data",
+							"item": [
+								{
+									"name": "List",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Culture",
+												"value": "pt-BR",
+												"type": "text"
+											},
+											{
+												"key": "Culture",
+												"value": "en-US",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "{{UrlBase}}{{UrlUserInstagramProcessedDataList}}?fullName=Advocacia-Geral da União (AGU)",
+											"host": [
+												"{{UrlBase}}{{UrlUserInstagramProcessedDataList}}"
+											],
+											"query": [
+												{
+													"key": "fullName",
+													"value": "Advocacia-Geral da União (AGU)"
+												},
+												{
+													"key": "profileName",
+													"value": "",
+													"disabled": true
+												},
+												{
+													"key": "interval",
+													"value": "5",
+													"disabled": true
+												},
+												{
+													"key": "processedDate",
+													"value": "2025-05-13",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{AccessToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "ActorId",
+			"value": "dSCLg0C3YEZ83HzYX"
+		},
+		{
+			"key": "DatasetId",
+			"value": "fmjn7bOv6SWAdVlVi",
+			"type": "string"
+		},
+		{
+			"key": "InstagramProfileDatasetId",
+			"value": "f132defb-81da-4d32-2eb1-08dd9000dcd0",
+			"type": "string"
+		},
+		{
+			"key": "ClientId",
+			"value": "f378a9aa-114a-44ca-2379-08dd7eabf01f"
+		},
+		{
+			"key": "ClientName",
+			"value": "SC.SocialObserver"
+		},
+		{
+			"key": "ClientStatus",
+			"value": "Ativo"
+		},
+		{
+			"key": "ClientStatusId",
+			"value": 1
+		},
+		{
+			"key": "ApplicationId",
+			"value": "271bc07e-2646-45f3-e34a-08dd7eabf01c"
+		},
+		{
+			"key": "ApplicationName",
+			"value": "SC.SocialObserver Auth Manager"
+		},
+		{
+			"key": "ApplicationStatus",
+			"value": "Ativo"
+		},
+		{
+			"key": "ApplicationStatusId",
+			"value": 1
+		},
+		{
+			"key": "UserId",
+			"value": "7de719d6-433b-49e3-2c89-08dd81a4bcfa"
+		},
+		{
+			"key": "UserEmail",
+			"value": "bruno@solidcodes.io"
+		},
+		{
+			"key": "UserDisplayName",
+			"value": "Bruno Tavares"
+		},
+		{
+			"key": "UserPhoneNumber",
+			"value": "61981659613"
+		},
+		{
+			"key": "UserUserName",
+			"value": "bruno@solidcodes.io"
+		},
+		{
+			"key": "UserStatus",
+			"value": "Active"
+		},
+		{
+			"key": "UserStatusId",
+			"value": 1
+		},
+		{
+			"key": "RunId",
+			"value": "0a42a83b-93df-4e6a-4103-08dd8fff20eb"
+		},
+		{
+			"key": "ScraperId",
+			"value": "0293398c-fbf2-4a2c-4c32-08dd8f0a39a4"
+		},
+		{
+			"key": "ScraperDataId",
+			"value": "dSCLg0C3YEZ83HzYX"
+		},
+		{
+			"key": "ScraperTitle",
+			"value": "Instagram Profile Scraper"
+		},
+		{
+			"key": "ScraperName",
+			"value": "instagram-profile-scraper"
+		},
+		{
+			"key": "ScraperDescription",
+			"value": "Scrape all Instagram profile info. Just add one or more Instagram usernames and extract number of followers&follows, URLs, bio, posts, likes, counts, related profiles, captions, highlight reels. Export scraped data, run the scraper via API, schedule and monitor runs or integrate with other tools."
+		},
+		{
+			"key": "ScraperStatus",
+			"value": "Ativo"
+		},
+		{
+			"key": "ScraperStatusId",
+			"value": 1
+		},
+		{
+			"key": "RunDataId",
+			"value": "4jeD6VFOJaZN3h9iA"
+		},
+		{
+			"key": "RunStatus",
+			"value": "Ativo"
+		},
+		{
+			"key": "RunStatusId",
+			"value": 1
+		},
+		{
+			"key": "RunDatasetId",
+			"value": "t2TtvHqptADanJ7Ym"
+		},
+		{
+			"key": "RunDataStatus",
+			"value": "SUCCEEDED"
+		},
+		{
+			"key": "InstagramDatasetId",
+			"value": "61747f42-68b5-4865-dae4-08dd8f11b275",
+			"type": "string"
+		},
+		{
+			"key": "InstagramGroupedDataId",
+			"value": "61dc243f-cb82-462b-826f-08dd900108ee"
+		},
+		{
+			"key": "InstagramGroupedDataProfileName",
+			"value": "minprevidencia"
+		},
+		{
+			"key": "InstagramGroupedDataFullName",
+			"value": "Ministério da Previdência Social"
+		},
+		{
+			"key": "CommonScraperId",
+			"value": "0293398c-fbf2-4a2c-4c32-08dd8f0a39a4"
+		},
+		{
+			"key": "CommonScraperName",
+			"value": "instagram-profile-scraper"
+		},
+		{
+			"key": "CommonScraperTitle",
+			"value": "Instagram Profile Scraper"
+		},
+		{
+			"key": "DefaultDatasetId",
+			"value": "gD6YQiuITlFeQ0w0d"
+		},
+		{
+			"key": "DateToday",
+			"value": "2025-05-11"
+		}
+	]
+}

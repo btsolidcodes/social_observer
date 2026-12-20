@@ -1,0 +1,6 @@
+@SC.SocialObserver.AuthManager.Service_HostAddress = http://localhost:5151
+
+GET {{SC.SocialObserver.AuthManager.Service_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

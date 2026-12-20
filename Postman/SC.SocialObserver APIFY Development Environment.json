@@ -1,0 +1,39 @@
+{
+	"id": "194a111d-c093-4d95-a491-c82da56e7675",
+	"name": "APIFY - Development",
+	"values": [
+		{
+			"key": "AccessToken",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "BaseUrl",
+			"value": "https://api.apify.com/v2",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "GetActorsUrl",
+			"value": "/acts",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "GetDatasetUrl",
+			"value": "/datasets",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "GetRunsUrl",
+			"value": "/acts/{{ActorId}}/runs",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2025-05-12T15:01:55.954Z",
+	"_postman_exported_using": "Postman/11.44.6"
+}

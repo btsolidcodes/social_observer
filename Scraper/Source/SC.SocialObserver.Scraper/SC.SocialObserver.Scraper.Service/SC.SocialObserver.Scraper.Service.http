@@ -1,0 +1,6 @@
+@SC.SocialObserver.Scraper.Service_HostAddress = http://localhost:5172
+
+GET {{SC.SocialObserver.Scraper.Service_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

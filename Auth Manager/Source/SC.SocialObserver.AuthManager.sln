@@ -1,0 +1,69 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35828.75
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "1. Service", "1. Service", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2. Application", "2. Application", "{658A0788-5010-447E-AD4A-D8905355E17D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3. Domain", "3. Domain", "{D5E5A77C-2D18-414C-83B5-FBDE8169B088}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "4. Data", "4. Data", "{0091C19F-C055-4D4F-9500-52E3016F78BE}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "5. Infrastructure", "5. Infrastructure", "{729A66F7-7B00-4200-9A2F-08E67C1443A8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "4.1. Internal", "4.1. Internal", "{AFEEEE35-9961-4FFE-829C-ED128758560E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SC.SocialObserver.AuthManager.Service", "SC.SocialObserver.AuthManager.Service\SC.SocialObserver.AuthManager.Service.csproj", "{8FDE1D28-3E95-4D0B-7E7A-ABDAF66BBD0B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SC.SocialObserver.AuthManager.Application", "SC.SocialObserver.AuthManager.Application\SC.SocialObserver.AuthManager.Application.csproj", "{737D6F67-1E5D-7B7C-1C88-55CDA57D2ADA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SC.SocialObserver.AuthManager.Domain", "SC.SocialObserver.AuthManager.Domain\SC.SocialObserver.AuthManager.Domain.csproj", "{4B93533B-C4DF-64A3-E075-3A10B5A3C70C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SC.SocialObserver.AuthManager.Data.Internal", "SC.SocialObserver.AuthManager.Data.Internal\SC.SocialObserver.AuthManager.Data.Internal.csproj", "{DAA122B0-570B-56A2-9444-DA7FD11DBD65}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SC.SocialObserver.AuthManager.Infrastructure", "SC.SocialObserver.AuthManager.Infrastructure\SC.SocialObserver.AuthManager.Infrastructure.csproj", "{84DACA6E-1A4F-AF28-5084-C19DF2016AD3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8FDE1D28-3E95-4D0B-7E7A-ABDAF66BBD0B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8FDE1D28-3E95-4D0B-7E7A-ABDAF66BBD0B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8FDE1D28-3E95-4D0B-7E7A-ABDAF66BBD0B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8FDE1D28-3E95-4D0B-7E7A-ABDAF66BBD0B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{737D6F67-1E5D-7B7C-1C88-55CDA57D2ADA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{737D6F67-1E5D-7B7C-1C88-55CDA57D2ADA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{737D6F67-1E5D-7B7C-1C88-55CDA57D2ADA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{737D6F67-1E5D-7B7C-1C88-55CDA57D2ADA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4B93533B-C4DF-64A3-E075-3A10B5A3C70C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4B93533B-C4DF-64A3-E075-3A10B5A3C70C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4B93533B-C4DF-64A3-E075-3A10B5A3C70C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4B93533B-C4DF-64A3-E075-3A10B5A3C70C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DAA122B0-570B-56A2-9444-DA7FD11DBD65}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DAA122B0-570B-56A2-9444-DA7FD11DBD65}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DAA122B0-570B-56A2-9444-DA7FD11DBD65}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DAA122B0-570B-56A2-9444-DA7FD11DBD65}.Release|Any CPU.Build.0 = Release|Any CPU
+		{84DACA6E-1A4F-AF28-5084-C19DF2016AD3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{84DACA6E-1A4F-AF28-5084-C19DF2016AD3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{84DACA6E-1A4F-AF28-5084-C19DF2016AD3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{84DACA6E-1A4F-AF28-5084-C19DF2016AD3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{AFEEEE35-9961-4FFE-829C-ED128758560E} = {0091C19F-C055-4D4F-9500-52E3016F78BE}
+		{8FDE1D28-3E95-4D0B-7E7A-ABDAF66BBD0B} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{737D6F67-1E5D-7B7C-1C88-55CDA57D2ADA} = {658A0788-5010-447E-AD4A-D8905355E17D}
+		{4B93533B-C4DF-64A3-E075-3A10B5A3C70C} = {D5E5A77C-2D18-414C-83B5-FBDE8169B088}
+		{DAA122B0-570B-56A2-9444-DA7FD11DBD65} = {AFEEEE35-9961-4FFE-829C-ED128758560E}
+		{84DACA6E-1A4F-AF28-5084-C19DF2016AD3} = {729A66F7-7B00-4200-9A2F-08E67C1443A8}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A3550397-5AAB-4395-9576-637B0DC319F1}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,147 @@
+{
+	"id": "659febcf-b1ae-4b3a-a487-1e2a6fddc136",
+	"name": "Scraper - Development",
+	"values": [
+		{
+			"key": "UrlBase",
+			"value": "http://localhost:5003",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlLogin",
+			"value": "http://localhost:5001/API/v1.0/User/Account/Login",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "MasterUser",
+			"value": "master@SC.SocialObserver.com",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "MasterPassword",
+			"value": "",
+			"type": "secret",
+			"enabled": true
+		},
+		{
+			"key": "AccessToken",
+			"value": "",
+			"type": "secret",
+			"enabled": true
+		},
+		{
+			"key": "AccessTokenExpiration",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminScraperCreate",
+			"value": "/API/v1.0/Admin/Scraper",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminScraperGet",
+			"value": "/API/v1.0/Admin/Scraper/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminScraperList",
+			"value": "/API/v1.0/Admin/Scraper",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminScraperListFromAPIFY",
+			"value": "/API/v1.0/Admin/Scraper/ListFromApiFy",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminScraperRunListFromAPIFY",
+			"value": "/API/v1.0/Admin/Run/ListFromApiFy",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminScraperRunCreate",
+			"value": "/API/v1.0/Admin/Run",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminScraperRunGet",
+			"value": "/API/v1.0/Admin/Run/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminScraperRunList",
+			"value": "/API/v1.0/Admin/Run",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminScraperGetFromAPIFY",
+			"value": "/API/v1.0/Admin/Scraper/GetFromApiFy/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminInstagramDatasetImport",
+			"value": "/API/v1.0/Admin/InstagramDataset/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminInstagramDatasetImportAll",
+			"value": "/API/v1.0/Admin/InstagramDataset/ImportAll/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminInstagramDatasetList",
+			"value": "/API/v1.0/Admin/InstagramDataset",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminInstagramDatasetListByRun",
+			"value": "/API/v1.0/Admin/InstagramDataset/ListByRun",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminInstagramProfileDatasetImport",
+			"value": "/API/v1.0/Admin/InstagramProfileDataset/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminInstagramProfileDatasetImportAll",
+			"value": "/API/v1.0/Admin/InstagramProfileDataset/ImportAll/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminInstagramProfileDatasetList",
+			"value": "/API/v1.0/Admin/InstagramProfileDataset",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminInstagramProfileDatasetListByRun",
+			"value": "/API/v1.0/Admin/InstagramProfileDataset/ListByRun",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2025-05-12T15:02:25.406Z",
+	"_postman_exported_using": "Postman/11.44.6"
+}

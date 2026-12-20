@@ -1,0 +1,141 @@
+{
+	"id": "068b1f10-4895-490d-b2aa-f8017b61de6d",
+	"name": "Auth Manager - Development",
+	"values": [
+		{
+			"key": "UrlBase",
+			"value": "http://localhost:5001",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlLogin",
+			"value": "/API/v1.0/Common/Account/Login",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "MasterUser",
+			"value": "master@SC.SocialObserver.com",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "MasterPassword",
+			"value": "",
+			"type": "secret",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminClientCreate",
+			"value": "/API/v1.0/Admin/Client",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminClientGet",
+			"value": "/API/v1.0/Admin/Client/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminClientList",
+			"value": "/API/v1.0/Admin/Client",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminClientUpdate",
+			"value": "/API/v1.0/Admin/Client",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminClientDelete",
+			"value": "/API/v1.0/Admin/Client/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "AccessToken",
+			"value": "",
+			"type": "secret",
+			"enabled": true
+		},
+		{
+			"key": "AccessTokenExpiration",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminApplicationCreate",
+			"value": "/API/v1.0/Admin/Application",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminApplicationGet",
+			"value": "/API/v1.0/Admin/Application/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminApplicationList",
+			"value": "/API/v1.0/Admin/Application",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminApplicationUpdate",
+			"value": "/API/v1.0/Admin/Application",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminApplicationDelete",
+			"value": "/API/v1.0/Admin/Application/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminUserCreate",
+			"value": "/API/v1.0/Admin/User",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminUserGet",
+			"value": "/API/v1.0/Admin/User/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminUserList",
+			"value": "/API/v1.0/Admin/User",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminUserUpdate",
+			"value": "/API/v1.0/Admin/User",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "UrlAdminUserDelete",
+			"value": "/API/v1.0/Admin/User/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "DefaultPassword",
+			"value": "",
+			"type": "secret",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2025-05-12T15:02:02.279Z",
+	"_postman_exported_using": "Postman/11.44.6"
+}
