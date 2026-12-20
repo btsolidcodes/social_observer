@@ -1,6 +1,6 @@
 # Social Observer - Class Library: SC.SocialObserver Base Libraries .NET
 
-![Social Observer](https://github.com/relatorio-brasil/sc-socialobserver-auth-manager/blob/dev/SC.SocialObserver.AuthManager.Service/wwwroot/Image/01.png)
+![Social Observer](../../Scraper/Source/SC.SocialObserver.Scraper/SC.SocialObserver.Scraper.Service/wwwroot/Image/01.png)
 
 **Class libraries that support the SC.SocialObserver backend systems.**
 

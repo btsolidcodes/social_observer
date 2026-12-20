@@ -1,6 +1,6 @@
 # Social Observer - Web System: SC.SocialObserver Auth Manager .NET API
 
-![Social Observer](https://github.com/relatorio-brasil/sc-socialobserver-auth-manager/blob/dev/SC.SocialObserver.AuthManager.Service/wwwroot/Image/01.png)
+![Social Observer](SC.SocialObserver.AuthManager.Service/wwwroot/Image/01.png)
 
 **Web API for user and access management.**
 

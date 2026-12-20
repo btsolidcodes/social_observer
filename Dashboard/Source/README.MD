@@ -1,5 +1,5 @@
 # Social Observer - Web System: SC.SocialObserver Dashboard .NET API
-![Social Observer](https://github.com/relatorio-brasil/sc-socialobserver-api-dashboard/blob/dev/SC.SocialObserver.Dashboard/SC.SocialObserver.Dashboard.Service/wwwroot/Image/01.png)
+![Social Observer](SC.SocialObserver.Dashboard/SC.SocialObserver.Dashboard.Service/wwwroot/Image/01.png)
 
 **Web API for presenting data processed by the SC.SocialObserver Analytics .NET API.**
 

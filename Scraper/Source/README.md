@@ -1,6 +1,6 @@
 # Social Observer - Web System: SC.SocialObserver Scraper .NET API
 
-![Social Observer](https://github.com/relatorio-brasil/sc-socialobserver-api-scraper/blob/dev/SC.SocialObserver.Scraper/SC.SocialObserver.Scraper.Service/wwwroot/Image/01.png)
+![Social Observer](SC.SocialObserver.Scraper/SC.SocialObserver.Scraper.Service/wwwroot/Image/01.png)
 
 **Web API for importing social media data.**
 

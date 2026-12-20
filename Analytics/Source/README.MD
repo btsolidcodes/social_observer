@@ -1,6 +1,6 @@
 # Social Observer - Web System: SC.SocialObserver Analytics .NET API
 
-![Social Observer](https://github.com/relatorio-brasil/sc-socialobserver-api-analytics/blob/dev/SC.SocialObserver.Analytics/SC.SocialObserver.Analytics.Service/wwwroot/Image/01.png)
+![Social Observer](SC.SocialObserver.Analytics/SC.SocialObserver.Analytics.Service/wwwroot/Image/01.png)
 
 **Web API for processing data collected by the SC.SocialObserver Scraper .NET API.**
 
