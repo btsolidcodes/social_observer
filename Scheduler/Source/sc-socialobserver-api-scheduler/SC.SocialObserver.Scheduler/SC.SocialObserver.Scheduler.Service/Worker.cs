@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Configuration;
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -37,7 +38,7 @@ namespace SC.SocialObserver.Scheduler.Service
             _appLifeTime = serviceProvider.GetRequiredService<IHostApplicationLifetime>();
             _scopeFactory = scopeFactory;
             _logger = serviceProvider.GetRequiredService<ILogger<Worker>>();
-            AlertMonitor = new();
+            AlertMonitor = new(serviceProvider.GetRequiredService<IConfiguration>());
         }
 
         /// <summary>

@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Configuration;
 ﻿using Newtonsoft.Json.Linq;
 using SC.SocialObserver.BaseLibraries.Domain.Entity;
 using SC.SocialObserver.BaseLibraries.Domain.Enumerator;
@@ -36,7 +37,8 @@ namespace SC.SocialObserver.Scheduler.Domain.Service
         /// <param name="processRunRepository">The interface surface of the <see cref="IProcessRunRepository"/> registered service for distributed access across other services/classes.</param>
         /// <param name="iSCSocialObserverAnalyticsExternalService">The interface surface of the <see cref="ISCSocialObserverAnalyticsExternalService"/> registered service for distributed access across other services/classes.</param>
         /// <param name="iSCSocialObserverScraperExternalService">The interface surface of the <see cref="ISCSocialObserverScraperExternalService"/> registered service for distributed access across other services/classes.</param>
-        public RunnerService(Lazy<IBaseUnitOfWork> baseUnitOfWork, Lazy<IProcessRunRepository> processRunRepository, Lazy<ISCSocialObserverAnalyticsExternalService> iSCSocialObserverAnalyticsExternalService, Lazy<ISCSocialObserverScraperExternalService> iSCSocialObserverScraperExternalService) : base(baseUnitOfWork)
+        /// <param name="configuration">The scheduler application configuration.</param>
+        public RunnerService(Lazy<IBaseUnitOfWork> baseUnitOfWork, Lazy<IProcessRunRepository> processRunRepository, Lazy<ISCSocialObserverAnalyticsExternalService> iSCSocialObserverAnalyticsExternalService, Lazy<ISCSocialObserverScraperExternalService> iSCSocialObserverScraperExternalService, IConfiguration configuration) : base(baseUnitOfWork, configuration)
         {
             _processRunRepository = processRunRepository ?? throw new ArgumentNullException(nameof(processRunRepository));
             _iSCSocialObserverAnalyticsExternalService = iSCSocialObserverAnalyticsExternalService ?? throw new ArgumentNullException(nameof(iSCSocialObserverAnalyticsExternalService));

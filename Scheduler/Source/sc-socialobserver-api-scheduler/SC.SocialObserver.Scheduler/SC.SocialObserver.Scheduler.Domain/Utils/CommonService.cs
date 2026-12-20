@@ -1,4 +1,5 @@
-﻿using SC.SocialObserver.BaseLibraries.Domain.Interface;
+﻿using Microsoft.Extensions.Configuration;
+using SC.SocialObserver.BaseLibraries.Domain.Interface;
 using SC.SocialObserver.Scheduler.Domain.Properties;
 using System;
 using System.Globalization;
@@ -16,23 +17,27 @@ namespace SC.SocialObserver.Scheduler.Domain.Utils
     {
         internal readonly Lazy<IBaseUnitOfWork> _baseUnitOfWork;
 
-        private const string BotToken = "";
-        private const string ChatId = "@SCSocialObserverBSB";
-
+        private readonly string _botToken;
+        private readonly string _chatId;
         private TelegramBotClient botClient;
 
         /// <summary>
         /// The <see cref="CommonService"/>'s constructor.
         /// </summary>
         /// <param name="baseUnitOfWork">The interface surface of the <see cref="IBaseUnitOfWork"/> registered service for distributed access across other services/classes.</param>
-        public CommonService(Lazy<IBaseUnitOfWork> baseUnitOfWork)
+        /// <param name="configuration">Scheduler settings, including the optional Telegram information bot.</param>
+        public CommonService(Lazy<IBaseUnitOfWork> baseUnitOfWork, IConfiguration configuration)
         {
             BusinessErrorMessages.Culture = CultureInfo.CurrentCulture;
             BusinessInfoMessages.Culture = CultureInfo.CurrentCulture;
 
             _baseUnitOfWork = baseUnitOfWork ?? throw new ArgumentNullException(nameof(baseUnitOfWork));
 
-            if (botClient == null)
+            ArgumentNullException.ThrowIfNull(configuration);
+            _botToken = configuration["Telegram:InfoBotToken"];
+            _chatId = configuration["Telegram:ChatId"];
+
+            if (!string.IsNullOrWhiteSpace(_botToken) && !string.IsNullOrWhiteSpace(_chatId))
                 StartInfoMonitor();
         }
 
@@ -51,7 +56,7 @@ namespace SC.SocialObserver.Scheduler.Domain.Utils
         {
             try
             {
-                botClient = new TelegramBotClient(BotToken);
+                botClient = new TelegramBotClient(_botToken);
 
                 User userGroup = botClient.GetMe().GetAwaiter().GetResult();
 
@@ -64,7 +69,7 @@ namespace SC.SocialObserver.Scheduler.Domain.Utils
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"SetUpClient - Exception: {ex.Message}");
+                Console.WriteLine($"SetUpClient - Exception: {ex.Message.Replace(_botToken, "[redacted]")}");
                 throw;
             }
         }
@@ -74,6 +79,9 @@ namespace SC.SocialObserver.Scheduler.Domain.Utils
         /// </summary>
         public async Task SendAlert(string message)
         {
+            if (botClient == null)
+                return;
+
             string infoMessage = string.Empty;
 
             if (CultureInfo.CurrentCulture.Name == "pt-BR")
@@ -86,7 +94,7 @@ namespace SC.SocialObserver.Scheduler.Domain.Utils
             sbMessage.AppendLine();
             sbMessage.AppendLine($"→ {message}");
 
-            await botClient.SendMessage(ChatId, message);
+            await botClient.SendMessage(_chatId, message);
         }
 
         /// <summary>
@@ -94,16 +102,19 @@ namespace SC.SocialObserver.Scheduler.Domain.Utils
         /// </summary>
         public void Dispose()
         {
-            User userGroup = botClient.GetMe().GetAwaiter().GetResult();
+            if (botClient != null)
+            {
+                User userGroup = botClient.GetMe().GetAwaiter().GetResult();
 
-            botClient.Close();
+                botClient.Close();
 
-            Console.WriteLine("\n");
-            Console.ForegroundColor = ConsoleColor.Green;
-            if (CultureInfo.CurrentCulture.Name == "pt-BR")
-                Console.WriteLine($"Bot encerrado: @{userGroup.Username}");
-            else
-                Console.WriteLine($"Closed bot: @{userGroup.Username}");
+                Console.WriteLine("\n");
+                Console.ForegroundColor = ConsoleColor.Green;
+                if (CultureInfo.CurrentCulture.Name == "pt-BR")
+                    Console.WriteLine($"Bot encerrado: @{userGroup.Username}");
+                else
+                    Console.WriteLine($"Closed bot: @{userGroup.Username}");
+            }
 
             _baseUnitOfWork.Value.Dispose();
         }
